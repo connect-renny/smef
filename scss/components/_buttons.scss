@@ -3,7 +3,10 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px 8px 16px;
+  // Tighter on the chevron side than the label side, so it has to follow the
+  // text direction rather than sit on a fixed left/right.
+  padding-block: 8px;
+  padding-inline: 16px 12px;
   border: 1px solid var(--color-green);
   border-radius: 3px;
   color: var(--color-green);
@@ -62,7 +65,7 @@
   justify-content: center;
   position: fixed;
   bottom: 1.5rem;
-  right: 1.5rem;
+  inset-inline-end: 1.5rem;
   width: 52px;
   height: 52px;
   border: 0;

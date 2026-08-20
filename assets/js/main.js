@@ -93,6 +93,17 @@ function unlockScroll() {
   }, 8000);
 })();
 
+// Reading direction. clip-path and transform have no logical equivalent, so
+// the animations below mirror themselves from this rather than from CSS.
+var IS_RTL = document.documentElement.dir === "rtl";
+
+// A wipe that uncovers along the reading direction: it clips the trailing edge
+// in LTR and the leading edge in RTL, so the image always grows the way the
+// eye travels.
+function wipeFrom(amount) {
+  return IS_RTL ? "inset(0 0 0 " + amount + ")" : "inset(0 " + amount + " 0 0)";
+}
+
 // reveal__pic — image wipe + zoom on scroll into view
 if (window.gsap && window.ScrollTrigger) {
   gsap.utils.toArray(".reveal__pic").forEach(function (pic) {
@@ -107,8 +118,8 @@ if (window.gsap && window.ScrollTrigger) {
 
     tl.fromTo(
       pic,
-      { clipPath: "inset(0 100% 0 0)" },
-      { clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.out" },
+      { clipPath: wipeFrom("100%") },
+      { clipPath: wipeFrom("0%"), duration: 1.2, ease: "power3.out" },
     ).fromTo(
       img,
       { scale: 1.15, y: 40 },
@@ -140,13 +151,18 @@ window.addEventListener("scroll", function () {
 
   if (!hamburger || !drawer || !backdrop) return;
 
+  // Translated labels ride on the button as data attributes; fall back to
+  // English only if the markup is ever missing them.
+  var labelOpen = hamburger.getAttribute("data-label-open") || "Open menu";
+  var labelClose = hamburger.getAttribute("data-label-close") || "Close menu";
+
   function openDrawer() {
     drawer.classList.add("is-open");
     drawer.setAttribute("aria-hidden", "false");
     backdrop.classList.add("is-visible");
     hamburger.classList.add("is-active");
     hamburger.setAttribute("aria-expanded", "true");
-    hamburger.setAttribute("aria-label", "Close menu");
+    hamburger.setAttribute("aria-label", labelClose);
     document.body.style.overflow = "hidden";
   }
 
@@ -156,7 +172,7 @@ window.addEventListener("scroll", function () {
     backdrop.classList.remove("is-visible");
     hamburger.classList.remove("is-active");
     hamburger.setAttribute("aria-expanded", "false");
-    hamburger.setAttribute("aria-label", "Open menu");
+    hamburger.setAttribute("aria-label", labelOpen);
     document.body.style.overflow = "";
   }
 
@@ -314,16 +330,21 @@ if (document.querySelector(".guarantees-swiper")) {
     }
 
     if (window.gsap) {
-      // Entrance — wipe along the arrows' direction while drifting up-right,
-      // then settle (no loop)
+      // Entrance — wipe along the arrows' direction while drifting up and
+      // inward from the leading edge, then settle (no loop)
       gsap.fromTo(
         arrows,
-        { opacity: 0, x: -70, y: 70, clipPath: "inset(0 100% 0 0)" },
+        {
+          opacity: 0,
+          x: IS_RTL ? 70 : -70,
+          y: 70,
+          clipPath: wipeFrom("100%"),
+        },
         {
           opacity: 1,
           x: 0,
           y: 0,
-          clipPath: "inset(0 -2% 0 0)",
+          clipPath: wipeFrom("-2%"),
           duration: 1.8,
           ease: "power3.out",
         },
@@ -493,6 +514,9 @@ if (document.querySelector(".guarantees-swiper")) {
   var bodyEl = modal.querySelector(".product-modal__body");
   var scrollEl = modal.querySelector(".product-modal__scroll");
   var lastTrigger = null;
+  // The breadcrumb's first crumb is translated copy, so it comes from the
+  // markup rather than being hard-coded here.
+  var crumbRoot = modal.getAttribute("data-modal-crumb-root") || "Products";
 
   var ACCENTS = ["red", "green", "gray", "white"];
 
@@ -534,7 +558,8 @@ if (document.querySelector(".guarantees-swiper")) {
     });
 
     crumbEl.innerHTML =
-      "Products &nbsp;<span>|</span>&nbsp; " +
+      crumbRoot +
+      " &nbsp;<span>|</span>&nbsp; " +
       (category ? category + " &nbsp;<span>|</span>" : "");
 
     // The panel is narrow, so titles carry their own line breaks
@@ -587,5 +612,61 @@ if (document.querySelector(".guarantees-swiper")) {
   // Close on Escape
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
+})();
+
+// ─── Page transition ─────────────────────────────────────────────────────────
+// Fades <main> out before following an internal link, so the next page's
+// fade-in (or the home preloader) picks up where this leaves off. The entrance
+// half is pure CSS — see _page-transition.scss — so this only handles the exit.
+(function () {
+  var EXIT_MS = 200; // must match .is-leaving's transition duration
+
+  var reduceMotion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
+  if (reduceMotion) return;
+
+  // Decide whether a click should be treated as "leaving this page".
+  function isInternalNavigation(e, link) {
+    // Let the browser handle new-tab / download / modified clicks itself.
+    if (e.defaultPrevented) return false;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return false;
+    }
+    if (link.hasAttribute("download")) return false;
+    if (link.target && link.target !== "_self") return false;
+    if (link.hasAttribute("data-no-transition")) return false;
+
+    // Placeholder and in-page links navigate nowhere.
+    var href = link.getAttribute("href");
+    if (!href || href.charAt(0) === "#") return false;
+
+    // tel:, mailto:, javascript: — not page loads.
+    if (link.protocol !== "https:" && link.protocol !== "http:") return false;
+    if (link.origin !== window.location.origin) return false;
+
+    // A hash link into the page we are already on just scrolls.
+    if (link.pathname === window.location.pathname && link.hash) return false;
+
+    return true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("a[href]");
+    if (!link || !isInternalNavigation(e, link)) return;
+
+    e.preventDefault();
+    document.documentElement.classList.add("is-leaving");
+
+    setTimeout(function () {
+      window.location.href = link.href;
+    }, EXIT_MS);
+  });
+
+  // Coming back via the browser's back button can restore the page from the
+  // bfcache mid-fade; clear the class so it is not left blank.
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) document.documentElement.classList.remove("is-leaving");
   });
 })();

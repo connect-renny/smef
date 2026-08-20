@@ -48,7 +48,7 @@
     padding: 6rem 4rem;
     // Align with a centered 1600px container's left edge; clamped so it never
     // slides off-screen below 1600px.
-    left: max(0px, calc((100vw - 1600px) / 2));
+    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
   }
 
   // Red band that multiplies over the photo (Home uses green)
@@ -56,7 +56,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 3;
     background-color: var(--color-red);
@@ -156,7 +156,7 @@
 
 @media (max-width: 480px) {
   .about-intro {
-    text-align: left;
+    text-align: start;
   }
 
   .about-intro__text {
@@ -207,7 +207,7 @@
 
   &__content {
     max-width: 520px;
-    margin-right: auto; // hug the centre gap (row 1)
+    margin-inline-end: auto; // hug the centre gap (row 1)
   }
 
   &__title {
@@ -229,9 +229,9 @@
   // Reversed row (Our Mission) — copy hugs the right, right-aligned
   &__row--reverse {
     .about-feature__content {
-      margin-right: 0;
-      margin-left: auto;
-      text-align: right;
+      margin-inline-end: 0;
+      margin-inline-start: auto;
+      text-align: end;
     }
   }
 }
@@ -248,7 +248,7 @@
   .about-feature__row--reverse .about-feature__content {
     max-width: none;
     margin: 0;
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -282,7 +282,7 @@
   &__quote {
     position: absolute;
     top: clamp(20px, 3vw, 48px);
-    left: clamp(20px, 4vw, 72px);
+    inset-inline-start: clamp(20px, 4vw, 72px);
     z-index: 2;
     color: #4a4a4a;
     font-family: var(--heading-font);

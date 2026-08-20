@@ -1,5 +1,7 @@
 <?php
-$pageTitle = 'Media — SME Development Fund';
+require_once __DIR__ . '/includes/lang.php';
+$c = content('media');
+$pageTitle = $c['page_title'];
 $activePage = 'media';
 include __DIR__ . "/includes/head.php";
 include __DIR__ . "/includes/header.php";
@@ -10,24 +12,17 @@ include __DIR__ . "/includes/header.php";
         <div class="container">
           <div class="media-hero__top">
             <a href="#" class="media-hero__brochure">
-              <span>Download SMEF<br />E-Brochure</span>
-              <img src="assets/images/pdf-icon.png" alt="PDF" />
+              <span><?= $c['brochure'] ?></span>
+              <img src="<?= asset('assets/images/pdf-icon.png') ?>" alt="PDF" />
             </a>
           </div>
 
           <div class="media-hero__content">
             <h1 class="media-hero__title" data-aos="fade-up">
-              Stories, News<br />&amp; Highlights
+              <?= $c['hero_title'] ?>
             </h1>
             <p class="media-hero__text" data-aos="fade-up" data-aos-delay="150">
-              Welcome to the Media page of the SME Development Fund, where you
-              can explore the latest news, updates, and highlights from our
-              journey. This section offers a window into our key initiatives,
-              partnerships, and success stories&mdash;from important
-              announcements and event coverage to inspiring entrepreneur
-              features and milestones&mdash;reflecting our commitment to
-              transparency, engagement, and the continued growth of
-              Oman&rsquo;s entrepreneurial ecosystem.
+              <?= $c['hero_text'] ?>
             </p>
           </div>
         </div>
@@ -37,227 +32,51 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ ARCHIVES ═════════════════════════════════ -->
       <section class="media-archive">
         <div class="container">
-          <!-- ── 2026 ── -->
-          <h2 class="media-archive__year" data-aos="fade-up">2026 Archives</h2>
-          <div class="media-archive__carousel" data-aos="fade-up">
-            <div class="swiper media-archive__swiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2026-thumb-lg-01.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2026-thumb-sm-01.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2026-thumb-sm-02.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-            <button class="archive-nav archive-nav--prev" aria-label="Previous">
-              <i class="bi bi-chevron-left"></i>
-            </button>
-            <button class="archive-nav archive-nav--next" aria-label="Next">
-              <i class="bi bi-chevron-right"></i>
-            </button>
-          </div>
-
+          <?php foreach ($c['archives'] as $i => $archive): ?>
+          <?php if ($i > 0): ?>
           <hr class="media-archive__divider" />
+          <?php endif; ?>
 
-          <!-- ── 2025 ── -->
-          <h2 class="media-archive__year" data-aos="fade-up">2025 Archives</h2>
+          <!-- ── <?= $archive['year'] ?> ── -->
+          <h2 class="media-archive__year" data-aos="fade-up">
+            <?= sprintf($c['year_heading'], $archive['year']) ?>
+          </h2>
           <div class="media-archive__carousel" data-aos="fade-up">
             <div class="swiper media-archive__swiper">
               <div class="swiper-wrapper">
+                <?php foreach ($archive['images'] as $image): ?>
                 <div class="swiper-slide">
                   <article class="archive-card">
                     <div class="archive-card__media">
-                      <img src="assets/images/archive-2025-thumb-sm-01.jpg" alt="" />
+                      <img src="<?= asset('assets/images/' . $image) ?>" alt="" />
                     </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
+                    <p class="archive-card__date"><?= $c['card_date'] ?></p>
+                    <h3 class="archive-card__name"><?= $c[$archive['name']] ?></h3>
+                    <p class="archive-card__desc"><?= $c['card_desc'] ?></p>
                   </article>
                 </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2025-thumb-sm-02.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2025-thumb-lg-03.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event Here</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
+                <?php endforeach; ?>
               </div>
             </div>
-            <button class="archive-nav archive-nav--prev" aria-label="Previous">
+            <button class="archive-nav archive-nav--prev" aria-label="<?= t('common.previous') ?>">
               <i class="bi bi-chevron-left"></i>
             </button>
-            <button class="archive-nav archive-nav--next" aria-label="Next">
+            <button class="archive-nav archive-nav--next" aria-label="<?= t('common.next') ?>">
               <i class="bi bi-chevron-right"></i>
             </button>
           </div>
-
-          <hr class="media-archive__divider" />
-
-          <!-- ── 2024 ── -->
-          <h2 class="media-archive__year" data-aos="fade-up">2024 Archives</h2>
-          <div class="media-archive__carousel" data-aos="fade-up">
-            <div class="swiper media-archive__swiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-01.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-02.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-03.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-04.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-            <button class="archive-nav archive-nav--prev" aria-label="Previous">
-              <i class="bi bi-chevron-left"></i>
-            </button>
-            <button class="archive-nav archive-nav--next" aria-label="Next">
-              <i class="bi bi-chevron-right"></i>
-            </button>
-          </div>
-
-          <hr class="media-archive__divider" />
-
-          <!-- ── 2023 ── -->
-          <h2 class="media-archive__year" data-aos="fade-up">2023 Archives</h2>
-          <div class="media-archive__carousel" data-aos="fade-up">
-            <div class="swiper media-archive__swiper">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-01.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-02.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-03.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-                <div class="swiper-slide">
-                  <article class="archive-card">
-                    <div class="archive-card__media">
-                      <img src="assets/images/archive-2024-thumb-sm-04.jpg" alt="" />
-                    </div>
-                    <p class="archive-card__date">Date of the Event</p>
-                    <h3 class="archive-card__name">Name of Event</h3>
-                    <p class="archive-card__desc">Brief description of the event</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-            <button class="archive-nav archive-nav--prev" aria-label="Previous">
-              <i class="bi bi-chevron-left"></i>
-            </button>
-            <button class="archive-nav archive-nav--next" aria-label="Next">
-              <i class="bi bi-chevron-right"></i>
-            </button>
-          </div>
+          <?php endforeach; ?>
 
           <!-- ── Older archives (year links) ── -->
-          <nav class="media-archive__more" aria-label="Older archives" data-aos="fade-up">
-            <a href="#">2022 Archives</a>
-            <a href="#">2021 Archives</a>
-            <a href="#">2020 Archives</a>
-            <a href="#">2019 Archives</a>
-            <a href="#">2018 Archives</a>
-            <a href="#">2017 Archives</a>
-            <a href="#">2016 Archives</a>
-            <a href="#">2015 Archives</a>
+          <nav class="media-archive__more" aria-label="<?= $c['older_label'] ?>" data-aos="fade-up">
+            <?php foreach ($c['older_years'] as $year): ?>
+            <a href="#"><?= sprintf($c['year_heading'], $year) ?></a>
+            <?php endforeach; ?>
           </nav>
         </div>
       </section>
       <!-- /media-archive -->
     </main>
 
-    
+
 <?php include __DIR__ . "/includes/footer.php"; ?>

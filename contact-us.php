@@ -1,5 +1,7 @@
 <?php
-$pageTitle = 'Contact Us — SME Development Fund';
+require_once __DIR__ . '/includes/lang.php';
+$c = content('contact');
+$pageTitle = $c['page_title'];
 $activePage = 'contact';
 include __DIR__ . "/includes/head.php";
 include __DIR__ . "/includes/header.php";
@@ -9,16 +11,14 @@ include __DIR__ . "/includes/header.php";
       <section class="contact-hero">
         <div class="container">
           <h1 class="contact-hero__title" data-aos="fade-up">
-            Get in touch with SME Development Fund
+            <?= $c['hero_title'] ?>
           </h1>
           <p
             class="contact-hero__intro"
             data-aos="fade-up"
             data-aos-delay="150"
           >
-            For inquiries, support, or more information about SMEF programs and
-            services, please feel free to contact us. Our team is available to
-            assist you and provide the guidance you need.
+            <?= $c['hero_intro'] ?>
           </p>
 
           <div
@@ -28,44 +28,43 @@ include __DIR__ . "/includes/header.php";
           >
             <!-- Logo -->
             <div class="contact-hero__brand">
-              <img src="assets/images/smef-logo-contact.png" alt="SMEF Inma" />
+              <img src="<?= asset('assets/images/smef-logo-contact.png') ?>" alt="<?= t('site.logo_alt') ?>" />
             </div>
 
-            <!-- Head Office -->
+            <!-- Head Office. Address lines come from lang/<lang>.php, shared
+                 with the contact block on the home/about/services pages. -->
             <address class="contact-hero__col">
-              <strong>Head Office</strong><br />
-              SME Development Fund<br />
-              PO BOX 119, PC 103, Sultanate of Oman<br />
-              Fifth Floor, Block V, Panorama Mall<br />
-              Al Ghubrah<br /><br />
-              Tel: +968 22344000<br />
-              E-mail: info@smefoman.com
+              <strong><?= t('address.head_office') ?></strong><br />
+              <?= t('address.org') ?><br />
+              <?= t('address.pobox') ?>, <?= t('address.country') ?><br />
+              <?= t('address.floor') ?>, <?= t('address.mall') ?><br />
+              <?= t('address.district') ?><br />
+              <br />
+              <?= t('address.tel_label') ?>: <span dir="ltr"><?= t('contact.phone') ?></span><br />
+              <?= t('address.email_label') ?>: <span dir="ltr"><?= t('contact.email') ?></span>
             </address>
 
             <!-- Branches -->
             <div class="contact-hero__col">
+              <?php foreach (tv('address.branches') as $branch): ?>
               <address class="contact-hero__branch">
-                <strong>Salalah Branch</strong><br />
-                Mohammed Shabbir Akhter:<br />
-                90160987 Tel: 23292419
+                <strong><?= $branch['name'] ?></strong><br />
+                <?= $branch['person'] ?><br />
+                <?= $branch['numbers'] ?>
               </address>
-              <address class="contact-hero__branch">
-                <strong>Sohar Branch</strong><br />
-                Ali Al Farsi:<br />
-                96096175
-              </address>
+              <?php endforeach; ?>
             </div>
 
             <!-- WhatsApp -->
             <div class="contact-hero__whatsapp">
               <a href="#">
                 <img
-                  src="assets/images/whatsapp-icon.png"
+                  src="<?= asset('assets/images/whatsapp-icon.png') ?>"
                   alt="WhatsApp"
                   class="contact-hero__wa-icon"
                 />
-                <span class="contact-hero__wa-label">Call Us Now!</span>
-                <span class="contact-hero__wa-number">1234 5678</span>
+                <span class="contact-hero__wa-label"><?= $c['whatsapp_label'] ?></span>
+                <span class="contact-hero__wa-number" dir="ltr"><?= $c['whatsapp_number'] ?></span>
               </a>
             </div>
           </div>
@@ -74,5 +73,5 @@ include __DIR__ . "/includes/header.php";
       <!-- /contact-hero -->
     </main>
 
-    
+
 <?php include __DIR__ . "/includes/footer.php"; ?>

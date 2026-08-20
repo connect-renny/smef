@@ -35,7 +35,7 @@
   // panel but below the copy.
   &__arrows {
     position: absolute;
-    left: 26%;
+    inset-inline-start: 26%;
     bottom: -6%;
     z-index: 2;
     width: clamp(320px, 41vw, 800px);
@@ -73,7 +73,7 @@
     padding: 6rem 4rem;
     // Align the content column with a centered 1600px container's left edge.
     // Clamped to 0 so it can never slide off-screen below 1600px.
-    left: max(0px, calc((100vw - 1600px) / 2));
+    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
   }
 
   // Green band: section-height overlay that multiplies over the photo so the
@@ -83,7 +83,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 3;
     background-color: var(--color-green);
@@ -116,7 +116,7 @@
     font-size: var(--fs-md); // 18px
     line-height: 1.5;
     margin: 0 0 28px;
-    max-width: 30ch;
+    max-width: calc(30ch * var(--measure-scale));
   }
 }
 
@@ -136,7 +136,8 @@
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  padding: 10px 14px 10px 18px;
+  padding-block: 10px;
+  padding-inline: 18px 14px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 3px;
   color: var(--white);
@@ -238,7 +239,7 @@
   &__text {
     max-width: 1160px;
     margin: 0 auto;
-    text-align: left; // centered block, left-aligned copy
+    text-align: start; // centered block, left-aligned copy
     color: var(--color-text-muted);
     font-size: 22px;
     text-align: justify;
@@ -260,7 +261,7 @@
 
 @media (max-width: 480px) {
   .intro {
-    text-align: left; // heading left-aligns with copy on small screens
+    text-align: start; // heading left-aligns with copy on small screens
   }
 
   .intro__text {
@@ -319,7 +320,7 @@
   // Text block hugs the centre gap; whitespace falls on the outer side
   &__content {
     max-width: 560px;
-    margin-right: auto; // align left within the right column (row 1)
+    margin-inline-end: auto; // align left within the right column (row 1)
   }
 
   &__label {
@@ -327,7 +328,7 @@
     color: #333;
     font-weight: var(--fw-bold);
     font-size: var(--fs-sm);
-    letter-spacing: 0.12em;
+    letter-spacing: calc(0.12em * var(--tracking-scale));
     text-transform: uppercase;
     margin-bottom: 18px;
   }
@@ -350,9 +351,9 @@
   // Reversed row — text block hugs the right, content right-aligned
   &__row--reverse {
     .featured__content {
-      margin-right: 0;
-      margin-left: auto;
-      text-align: right;
+      margin-inline-end: 0;
+      margin-inline-start: auto;
+      text-align: end;
     }
   }
 }
@@ -369,11 +370,11 @@
   .featured__row--reverse .featured__content {
     max-width: none;
     margin: 0;
-    text-align: left;
+    text-align: start;
   }
 
   .featured__text {
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -430,7 +431,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--panel-x);
+    inset-inline-start: var(--panel-x);
     width: var(--panel-w);
     z-index: 1;
     background-color: var(--color-red);
@@ -441,7 +442,7 @@
     position: relative;
     z-index: 2;
     max-width: min(520px, calc(var(--panel-w) - 80px));
-    margin-left: calc(
+    margin-inline-start: calc(
       var(--panel-x) +
         var(--panel-pad-x) - var(--container-edge) - var(--container-pad-x)
     );
@@ -452,7 +453,7 @@
     display: block;
     font-weight: var(--fw-bold);
     font-size: var(--fs-sm);
-    letter-spacing: 0.12em;
+    letter-spacing: calc(0.12em * var(--tracking-scale));
     text-transform: uppercase;
     margin-bottom: 24px;
   }
@@ -696,7 +697,11 @@
 
   // Question row (accordion button)
   &__q.accordion-button {
-    padding: 20px 56px 20px 48px;
+    padding-block: 20px;
+    padding-inline: 48px 56px;
+    // Bootstrap hard-codes `text-align: left` on .accordion-button, which the
+    // RTL build flips but we don't load. `start` handles both directions.
+    text-align: start;
     color: #383838;
     font-size: var(--fs-base); // 16px
     line-height: 1.4;
@@ -724,7 +729,7 @@
     flex-shrink: 0;
     width: 16px;
     height: 16px;
-    margin-left: auto;
+    margin-inline-start: auto;
 
     &::before,
     &::after {
@@ -765,11 +770,13 @@
 
 @media (max-width: 575px) {
   .faq__q.accordion-button {
-    padding: 16px 40px 16px 4px;
+    padding-block: 16px;
+    padding-inline: 4px 40px;
   }
 
   .faq__a.accordion-body {
-    padding: 4px 40px 18px 4px;
+    padding-block: 4px 18px;
+    padding-inline: 4px 40px;
   }
 }
 
@@ -897,6 +904,10 @@
       #e7eff7;
   }
 
+  // The routes, labels and pin below are a drawing of a real place, so they
+  // keep physical left/right on purpose — mirroring them under RTL would put
+  // the coast on the wrong side of the map. Everything else in this file uses
+  // logical properties.
   &__route {
     position: absolute;
     pointer-events: none;
@@ -952,7 +963,7 @@
     font-size: 12px;
     font-weight: var(--fw-bold);
     line-height: 1.05;
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--tracking-scale));
     text-align: center;
   }
 

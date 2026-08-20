@@ -10,6 +10,7 @@
 @import "layout/footer";
 
 @import "components/loader";
+@import "components/page-transition";
 @import "components/animations";
 @import "components/buttons";
 
@@ -23,3 +24,4 @@
 @import "pages/testimonials";
 
 @import "theme/helpers";
+@import "theme/rtl";

@@ -1,0 +1,50 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// RTL
+//
+// The stylesheet is direction-agnostic: layout, spacing and alignment all use
+// CSS logical properties, so Arabic mirrors itself from <html dir="rtl"> with
+// no duplicate rules. This file holds only the handful of things that have no
+// logical form — transforms, box-shadow offsets, and glyphs that point.
+//
+// If you find yourself adding a layout override here, that is the signal the
+// rule it fights should have been logical in the first place.
+// ═══════════════════════════════════════════════════════════════════════════
+
+[dir="rtl"] {
+  // ─── Script-sensitive scales ──────────────────────────────────────────────
+  // Arabic joins its letters, so any positive tracking reads as broken text —
+  // every letter-spacing on the site multiplies by this, so zeroing it here
+  // clears all of them at once.
+  --tracking-scale: 0;
+
+  // `ch` is the width of the "0" glyph, and Kufi's is far narrower than
+  // Metropolis's — a 34ch column measured 372px in English but only 270px in
+  // Arabic. 1.38 is that ratio, restoring the designed line length.
+  --measure-scale: 1.38;
+
+  // ─── Mobile drawer ────────────────────────────────────────────────────────
+  // Anchored to the trailing edge by inset-inline-end, which under RTL is the
+  // left. Its fly-in offset and drop shadow have to change sign to match.
+  .mobile-drawer {
+    --drawer-x: -100%;
+    --drawer-shadow-x: 8px;
+    --drawer-item-x: -20px;
+  }
+
+  // ─── Directional glyphs ───────────────────────────────────────────────────
+  // Bootstrap Icons are drawn pointing one way. "Next" and "read more" point
+  // along the reading direction, so in Arabic they point the other way.
+  // The circle around the arrow is symmetrical, so a flip is enough.
+  .bi-chevron-right,
+  .bi-chevron-left,
+  .bi-arrow-right-circle,
+  .bi-arrow-left-circle {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+
+  // The nav caret points down in both directions — exclude it from the flip.
+  .nav-main__caret .bi-chevron-down {
+    transform: none;
+  }
+}

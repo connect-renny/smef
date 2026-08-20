@@ -1,0 +1,115 @@
+<?php
+/**
+ * Arabic chrome strings. Mirrors the key structure of lang/en.php exactly —
+ * when you add a key there, add it here too.
+ *
+ * Numerals stay Western (123) throughout, per the site's house style.
+ */
+
+return [
+  'site' => [
+    'name'        => 'صندوق تنمية المؤسسات الصغيرة والمتوسطة',
+    'short'       => 'الصندوق',
+    'logo_alt'    => 'إنماء',
+    'home_label'  => 'الصندوق — الصفحة الرئيسية',
+    'description' => 'صندوق تنمية المؤسسات الصغيرة والمتوسطة — تمكين رواد الأعمال العُمانيين وبناء مؤسسات مستدامة.',
+  ],
+
+  'lang' => [
+    'switch_label' => 'English',
+    'switch_title' => 'التحويل إلى الإنجليزية',
+  ],
+
+  'nav' => [
+    'label'        => 'القائمة الرئيسية',
+    'mobile_label' => 'قائمة الهاتف',
+    'home'         => 'الصفحة الرئيسية',
+    'about'        => 'من نحن',
+    'products'     => 'منتجات الصندوق',
+    'services'     => 'خدمات الصندوق',
+    'testimonials' => 'قصص النجاح',
+    'media'        => 'المركز الإعلامي',
+    'contact'      => 'اتصل بنا',
+    'open_menu'    => 'فتح القائمة',
+    'close_menu'   => 'إغلاق القائمة',
+  ],
+
+  'contact' => [
+    'phone'  => '+968 22344000',
+    'email'  => 'info@smefoman.com',
+    'hours'  => '8:00 ص - 4:30 م',
+  ],
+
+  // Held as separate lines rather than one prose block so each template can
+  // set its own line breaks without the address being written out twice.
+  'address' => [
+    'title'       => 'اتصل بنا',
+    'head_office' => 'المكتب الرئيسي',
+    'org'         => 'صندوق تنمية المؤسسات الصغيرة والمتوسطة',
+    'pobox'       => 'ص.ب 119، ر.ب 103',
+    'country'     => 'سلطنة عُمان',
+    'floor'       => 'الطابق الخامس، مبنى V',
+    'mall'        => 'بانوراما مول',
+    'district'    => 'الغبرة',
+    'tel_label'   => 'هاتف',
+    'email_label' => 'البريد الإلكتروني',
+    'map_label'   => 'موقع صندوق تنمية المؤسسات الصغيرة والمتوسطة على الخريطة',
+    'map_title'   => 'خريطة موقع صندوق تنمية المؤسسات الصغيرة والمتوسطة',
+    'branches'    => [
+      [
+        'name'    => 'فرع صلالة',
+        'person'  => 'محمد شبير أختر:',
+        'numbers' => '<span dir="ltr">90160987</span> هاتف: <span dir="ltr">23292419</span>',
+      ],
+      [
+        'name'    => 'فرع صحار',
+        'person'  => 'علي الفارسي:',
+        'numbers' => '<span dir="ltr">96096175</span>',
+      ],
+    ],
+  ],
+
+  'social' => [
+    'facebook'  => 'فيسبوك',
+    'twitter'   => 'إكس (تويتر)',
+    'instagram' => 'إنستغرام',
+    'links'     => 'روابط التواصل الاجتماعي',
+  ],
+
+  'search' => [
+    'label'       => 'بحث',
+    'placeholder' => 'بحث',
+  ],
+
+  'loader' => [
+    'aria'    => 'جارٍ تحميل الصفحة',
+    'loading' => 'جارٍ التحميل',
+  ],
+
+  'footer' => [
+    'title'        => 'روابط سريعة',
+    'nav_label'    => 'روابط التذييل',
+    'home'         => 'الرئيسية',
+    'about'        => 'من نحن',
+    'vision'       => 'الرؤية والرسالة',
+    'board'        => 'مجلس الإدارة',
+    'management'   => 'الإدارة التنفيذية',
+    'four_point'   => 'الخطة الرباعية',
+    'news'         => 'الأخبار والمقالات',
+    'careers'      => 'الوظائف',
+    'contact'      => 'اتصل بنا',
+    'application'  => 'نموذج طلب التمويل',
+    'copyright'    => 'جميع الحقوق محفوظة &copy; 2026 صندوق تنمية المؤسسات الصغيرة والمتوسطة. تطوير ADventz',
+  ],
+
+  'common' => [
+    'back_to_top' => 'العودة إلى الأعلى',
+    'read_more'   => 'اقرأ المزيد',
+    'learn_more'  => 'اعرف المزيد',
+    'view_all'    => 'عرض الكل',
+    'apply_now'   => 'قدّم الآن',
+    'close'       => 'إغلاق',
+    'previous'    => 'السابق',
+    'next'        => 'التالي',
+  ],
+];

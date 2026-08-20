@@ -53,7 +53,7 @@
     padding: 6rem 4rem;
     // Align with a centered 1600px container's left edge; clamped so it never
     // slides off-screen below 1600px.
-    left: max(0px, calc((100vw - 1600px) / 2));
+    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
   }
 
   // Green band that multiplies over the photo
@@ -61,7 +61,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 3;
     background-color: var(--color-green);
@@ -85,14 +85,14 @@
   // Temporary "(Image to be replaced)" note pinned to the bottom-right corner
   &__placeholder {
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     bottom: 24px;
     z-index: 5;
     background-color: var(--color-red);
     color: var(--white);
     font-size: 0.75rem;
     font-weight: var(--fw-medium);
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--tracking-scale));
     text-transform: uppercase;
     line-height: 1;
     padding: 8px 14px;
@@ -205,7 +205,7 @@
     font-family: var(--heading-font);
     font-weight: var(--fw-medium);
     font-size: clamp(1.75rem, 3vw, 2.875rem);
-    letter-spacing: 0.06em;
+    letter-spacing: calc(0.06em * var(--tracking-scale));
     text-transform: uppercase;
     line-height: 1.1;
     margin: 0;
@@ -283,7 +283,7 @@
     font-size: var(--fs-md); // 18px
     line-height: 1.6;
     margin: 0;
-    max-width: 34ch;
+    max-width: calc(34ch * var(--measure-scale));
   }
 
   // ─── "Learn More" button ──────────────────────────────────────────────────
@@ -293,11 +293,12 @@
     align-items: center;
     gap: clamp(22px, 3vw, 44px);
     margin-top: clamp(22px, 3vw, 40px);
-    padding: 9px 12px 9px 16px;
+    padding-block: 9px;
+    padding-inline: 16px 12px;
     border: 1px solid rgba(255, 255, 255, 0.85);
     color: #fff;
     font-size: 13px;
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--tracking-scale));
     text-decoration: none;
     @include transEase(background-color, ease);
 
@@ -319,7 +320,7 @@
     }
     .products-stage__body {
       order: 1;
-      text-align: right;
+      text-align: end;
       align-items: flex-end;
     }
     .products-stage__btn {
@@ -336,7 +337,7 @@
     }
 
     .products-stage__text {
-      max-width: 30ch;
+      max-width: calc(30ch * var(--measure-scale));
     }
   }
 
@@ -348,7 +349,7 @@
     }
 
     .products-stage__text {
-      max-width: 30ch;
+      max-width: calc(30ch * var(--measure-scale));
     }
   }
 
@@ -366,7 +367,7 @@
     .products-stage__text {
       color: var(--color-text-muted);
       text-align: justify;
-      max-width: 34ch;
+      max-width: calc(34ch * var(--measure-scale));
     }
 
     // The default white button is invisible on this panel — go red
@@ -407,7 +408,7 @@
     // Left-align copy on small screens, even for reverse/featured rows
     &--reverse .products-stage__body,
     &--featured .products-stage__body {
-      text-align: left;
+      text-align: start;
       align-items: flex-start;
     }
 
@@ -422,7 +423,7 @@
 
     // Plain (Non-Funded) row reads left-aligned, not justified, on mobile
     &--plain .products-stage__text {
-      text-align: left;
+      text-align: start;
     }
   }
 }
@@ -507,11 +508,12 @@
     align-items: center;
     gap: clamp(22px, 2.5vw, 34px);
     margin-top: clamp(26px, 3vw, 44px);
-    padding: 8px 12px 8px 14px;
+    padding-block: 8px;
+    padding-inline: 14px 12px;
     border: 1px solid rgba(255, 255, 255, 0.9);
     color: #fff;
     font-size: 13px;
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--tracking-scale));
     text-decoration: none;
     @include transEase(background-color, ease);
 
@@ -577,7 +579,7 @@
 
     li {
       position: relative;
-      padding-left: 30px;
+      padding-inline-start: 30px;
       margin-bottom: 12px;
       color: var(--color-text-muted);
       font-size: var(--fs-md);
@@ -586,7 +588,7 @@
       &::before {
         content: "";
         position: absolute;
-        left: 6px;
+        inset-inline-start: 6px;
         top: 0.5em;
         width: 8px;
         height: 8px;
@@ -616,7 +618,7 @@
   }
 
   .products-apply__text {
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -756,7 +758,7 @@
   &__logo {
     position: absolute;
     top: clamp(14px, 1.7vw, 25px);
-    right: clamp(16px, 2vw, 30px);
+    inset-inline-end: clamp(16px, 2vw, 30px);
     width: clamp(34px, 4.4vw, 66px);
     height: auto;
     pointer-events: none;
@@ -773,10 +775,11 @@
     flex: 0 0 22.07%; // 331 / 1500
     background-color: var(--pm-accent);
     // Line the title up with the first line of the copy beside it
-    padding: calc(
+    padding-block: calc(
         var(--pm-pad-top) + var(--pm-crumb-size) * 1.4 + var(--pm-crumb-gap)
       )
-      clamp(14px, 2.3vw, 35px) var(--pm-pad-bottom) clamp(12px, 1.4vw, 22px);
+      var(--pm-pad-bottom);
+    padding-inline: clamp(12px, 1.4vw, 22px) clamp(14px, 2.3vw, 35px);
   }
 
   &__title {
@@ -785,7 +788,7 @@
     font-weight: var(--fw-medium);
     font-size: clamp(20px, 2.7vw, 40px);
     line-height: 1.2;
-    text-align: right;
+    text-align: end;
     margin: -0.1em 0 0;
   }
 
@@ -820,7 +823,7 @@
     color: #666;
     font-size: var(--pm-crumb-size);
     line-height: 1.4;
-    letter-spacing: 0.01em;
+    letter-spacing: calc(0.01em * var(--tracking-scale));
     margin: 0 0 var(--pm-crumb-gap);
 
     span {
@@ -852,7 +855,7 @@
   &__close {
     position: absolute;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     z-index: 2;
     display: inline-flex;
     flex-direction: column;
@@ -884,7 +887,7 @@
 
   &__close-label {
     font-size: clamp(7px, 0.6vw, 9px);
-    letter-spacing: 0.12em;
+    letter-spacing: calc(0.12em * var(--tracking-scale));
     text-transform: uppercase;
   }
 }
@@ -945,7 +948,7 @@ body.product-modal-open {
 
   .product-modal__title {
     font-size: 26px;
-    text-align: left;
+    text-align: start;
     margin: 0;
 
     br {
@@ -959,7 +962,7 @@ body.product-modal-open {
   }
 
   .product-modal__body p {
-    text-align: left;
+    text-align: start;
     line-height: 1.65;
   }
 }
@@ -981,7 +984,7 @@ body.product-modal-open {
 
   .product-modal__logo {
     top: 10px;
-    right: 12px;
+    inset-inline-end: 12px;
     width: 30px;
   }
 

@@ -55,7 +55,7 @@
 @media (max-width: 767px) {
   .product-detail-intro__text {
     font-size: var(--fs-md);
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -109,7 +109,7 @@
 
   &__content {
     max-width: 520px;
-    margin-right: auto; // hug the centre gap (row 1)
+    margin-inline-end: auto; // hug the centre gap (row 1)
   }
 
   &__title {
@@ -136,9 +136,9 @@
   // Reversed row — copy hugs the right, right-aligned
   &__row--reverse {
     .product-detail-feature__content {
-      margin-right: 0;
-      margin-left: auto;
-      text-align: right;
+      margin-inline-end: 0;
+      margin-inline-start: auto;
+      text-align: end;
     }
   }
 }
@@ -155,6 +155,6 @@
   .product-detail-feature__row--reverse .product-detail-feature__content {
     max-width: none;
     margin: 0;
-    text-align: left;
+    text-align: start;
   }
 }

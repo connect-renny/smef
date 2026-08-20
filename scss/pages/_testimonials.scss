@@ -42,7 +42,7 @@
     padding: 6rem 4rem;
     // Align with a centered 1600px container's left edge; clamped so it never
     // slides off-screen below 1600px.
-    left: max(0px, calc((100vw - 1600px) / 2));
+    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
   }
 
   // Red band that multiplies over the photo
@@ -50,7 +50,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 3;
     background-color: var(--color-red);
@@ -180,7 +180,7 @@
     color: #3f3f3f;
     font-weight: var(--fw-bold);
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: calc(0.02em * var(--tracking-scale));
     font-size: var(--fs-base);
     margin: 0 0 4px;
   }
@@ -248,10 +248,11 @@
   &__body {
     position: relative;
     z-index: 2;
-    margin-left: auto;
+    margin-inline-start: auto;
     width: min(58%, 920px);
-    padding: clamp(28px, 4vw, 64px) clamp(28px, 5vw, 96px)
-      clamp(28px, 4vw, 64px) clamp(20px, 3vw, 48px);
+    // Narrower where the panel meets the photo, wider on the outer edge.
+    padding-block: clamp(28px, 4vw, 64px);
+    padding-inline: clamp(20px, 3vw, 48px) clamp(28px, 5vw, 96px);
     color: var(--white);
     display: flex;
     flex-direction: column;
@@ -271,11 +272,11 @@
     font-size: 1.6em;
     line-height: 0;
     vertical-align: -0.35em;
-    margin-right: 6px;
+    margin-inline-end: 6px;
 
     &--close {
-      margin-right: 0;
-      margin-left: 4px;
+      margin-inline-end: 0;
+      margin-inline-start: 4px;
     }
   }
 
@@ -284,7 +285,7 @@
     background-color: var(--color-red);
     color: var(--white);
     font-weight: var(--fw-bold);
-    letter-spacing: 0.03em;
+    letter-spacing: calc(0.03em * var(--tracking-scale));
     text-transform: uppercase;
     padding: 10px 18px;
     margin-bottom: 16px;
@@ -398,7 +399,7 @@
     border: 1px solid rgba(255, 255, 255, 0.85);
     color: var(--white);
     font-size: var(--fs-md);
-    letter-spacing: 0.04em;
+    letter-spacing: calc(0.04em * var(--tracking-scale));
     text-transform: uppercase;
     text-decoration: none;
     @include transEase(all, ease);

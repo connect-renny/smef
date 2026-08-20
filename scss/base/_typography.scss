@@ -38,10 +38,58 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Droid Arabic Kufi";
+  src:
+    url("../fonts/DroidArabicKufi.woff2") format("woff2"),
+    url("../fonts/DroidArabicKufi.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   font-family: var(--primary-font);
   font-weight: var(--fw-normal);
   font-size: 1rem;
+}
+
+// ─── Arabic ───────────────────────────────────────────────────────────────────
+// One family for body and headings; Kufi has no separate text/display cut.
+:root[dir="rtl"] {
+  --primary-font: var(--arabic-font);
+  --heading-font: var(--arabic-font);
+}
+
+// Kufi sits on a taller body with shorter ascenders than Metropolis, so the
+// Latin line-height crowds the letterforms and clips the marks above alef and
+// below yaa. These give the Arabic text room without touching the Latin site.
+[dir="rtl"] body {
+  line-height: 1.9;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  line-height: 1.6;
+}
+
+// The face ships a single weight, so bold is synthesised. Nudging the heading
+// weight up keeps headings distinct from body copy without smearing the glyphs.
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-weight: var(--fw-bold);
+}
+
+// Latin runs inside Arabic copy — phone numbers, e-mail, "SMEF" — read as one
+// unbroken left-to-right token instead of being reordered by the bidi algorithm.
+[dir="rtl"] [dir="ltr"] {
+  display: inline-block;
+  unicode-bidi: isolate;
 }
 
 h1,

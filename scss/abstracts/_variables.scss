@@ -67,6 +67,24 @@ $breakpoints: (
     "Emirates", "Metropolis", -apple-system, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
 
+  // Arabic uses one family throughout — Metropolis and Emirates carry no Arabic
+  // glyphs, so they stay in the stack only as a fallback for Latin runs
+  // (phone numbers, e-mail addresses, brand names) inside Arabic text.
+  --arabic-font:
+    "Droid Arabic Kufi", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  // ── Script-sensitive scales ────────────────────────────────────────────────
+  // Two things that are correct for Latin but wrong for Arabic. Every rule that
+  // needs them multiplies by these, so theme/_rtl.scss retunes the whole site
+  // from one place instead of restating each selector.
+  //
+  // tracking — Arabic is cursive; positive letter-spacing pulls the joins
+  //   apart and makes the text look broken, so RTL sets this to 0.
+  // measure  — `ch` resolves against the font's "0" advance, which is ~27%
+  //   narrower in Kufi than in Metropolis, so a ch-based column collapses.
+  --tracking-scale: 1;
+  --measure-scale: 1;
+
   // Font weight
   --fw-lighter: 200;
   --fw-light: 300;

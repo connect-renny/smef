@@ -1,5 +1,7 @@
 <?php
-$pageTitle = 'Testimonials — SME Development Fund';
+require_once __DIR__ . '/includes/lang.php';
+$c = content('testimonials');
+$pageTitle = $c['page_title'];
 $activePage = 'testimonials';
 include __DIR__ . "/includes/head.php";
 include __DIR__ . "/includes/header.php";
@@ -8,14 +10,14 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ HERO ═════════════════════════════════════ -->
       <section class="testimonials-hero">
         <div class="testimonials-hero__bg">
-          <img src="assets/images/hero-testimonials-us.jpg" alt="" />
+          <img src="<?= asset('assets/images/hero-testimonials-us.jpg') ?>" alt="" />
         </div>
 
         <div class="testimonials-hero__inner">
           <div class="testimonials-hero__panel" aria-hidden="true"></div>
           <div class="testimonials-hero__content">
             <h1 class="testimonials-hero__title">
-              Real stories from entrepreneurs supported by SME Development Fund
+              <?= $c['hero_title'] ?>
             </h1>
           </div>
         </div>
@@ -26,211 +28,54 @@ include __DIR__ . "/includes/header.php";
       <section class="testi">
         <div class="container">
           <h2 class="testi__title" data-aos="fade-up">
-            SME Development Fund Services
+            <?= $c['testi_title'] ?>
           </h2>
           <p class="testi__intro" data-aos="fade-up" data-aos-delay="150">
-            Discover how SMEF has supported entrepreneurs and small businesses
-            across Oman. These stories reflect the experiences of individuals
-            and companies who have benefited from SMEF&rsquo;s financing,
-            programs, and advisory support.
+            <?= $c['testi_intro'] ?>
           </p>
         </div>
 
         <!-- Profile thumbnails — clicking one shows its testimonial -->
         <div class="swiper testi-thumbs">
           <div class="swiper-wrapper">
+            <?php foreach ($c['thumb_images'] as $thumb): ?>
             <div class="swiper-slide">
               <div class="testi-card">
                 <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-01.jpg" alt="Name of Client" />
+                  <img src="<?= asset('assets/images/' . $thumb) ?>" alt="<?= $c['client_name'] ?>" />
                 </div>
                 <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
+                  <h3 class="testi-card__name"><?= $c['client_name'] ?></h3>
+                  <p class="testi-card__type"><?= $c['client_type'] ?></p>
+                  <p class="testi-card__years"><?= $c['client_years'] ?></p>
                 </div>
               </div>
             </div>
-            <div class="swiper-slide">
-              <div class="testi-card">
-                <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-02.jpg" alt="Name of Client" />
-                </div>
-                <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testi-card">
-                <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-03.jpg" alt="Name of Client" />
-                </div>
-                <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testi-card">
-                <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-04.jpg" alt="Name of Client" />
-                </div>
-                <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testi-card">
-                <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-05.jpg" alt="Name of Client" />
-                </div>
-                <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testi-card">
-                <div class="testi-card__media">
-                  <img src="assets/images/testi-thumb-06.jpg" alt="Name of Client" />
-                </div>
-                <div class="testi-card__body">
-                  <h3 class="testi-card__name">Name of Client</h3>
-                  <p class="testi-card__type">Business Type</p>
-                  <p class="testi-card__years">X years SMEF Client</p>
-                </div>
-              </div>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
 
         <!-- Big testimonial slide (synced to the active thumb) -->
         <div class="swiper testi-main">
           <div class="swiper-wrapper">
+            <?php foreach ($c['thumb_images'] as $thumb): ?>
             <div class="swiper-slide">
               <figure class="testi-quote">
                 <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
+                  <img src="<?= asset('assets/images/' . $c['quote_image']) ?>" alt="" />
                 </div>
                 <figcaption class="testi-quote__body">
                   <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
+                    <span class="testi-quote__mark"><?= $c['quote_open'] ?></span><?= $c['quote_text'] ?><span class="testi-quote__mark testi-quote__mark--close"><?= $c['quote_close'] ?></span>
                   </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
+                  <span class="testi-quote__name"><?= $c['quote_name'] ?></span>
                   <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
+                    <?= $c['quote_role'] ?>
                   </p>
                 </figcaption>
               </figure>
             </div>
-            <div class="swiper-slide">
-              <figure class="testi-quote">
-                <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
-                </div>
-                <figcaption class="testi-quote__body">
-                  <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
-                  </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
-                  <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide">
-              <figure class="testi-quote">
-                <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
-                </div>
-                <figcaption class="testi-quote__body">
-                  <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
-                  </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
-                  <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide">
-              <figure class="testi-quote">
-                <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
-                </div>
-                <figcaption class="testi-quote__body">
-                  <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
-                  </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
-                  <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide">
-              <figure class="testi-quote">
-                <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
-                </div>
-                <figcaption class="testi-quote__body">
-                  <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
-                  </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
-                  <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-            <div class="swiper-slide">
-              <figure class="testi-quote">
-                <div class="testi-quote__bg">
-                  <img src="assets/images/testi-large-01.jpg" alt="" />
-                </div>
-                <figcaption class="testi-quote__body">
-                  <p class="testi-quote__text">
-                    <span class="testi-quote__mark">&ldquo;</span>SMEF provided us
-                    with the support we needed to grow our business with
-                    confidence. The guidance and financing helped us take the
-                    next step forward.<span class="testi-quote__mark testi-quote__mark--close">&rdquo;</span>
-                  </p>
-                  <span class="testi-quote__name">Name of Client Here</span>
-                  <p class="testi-quote__role">
-                    Business Owner,<br />XYZ Office Supplies
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
       </section>
@@ -241,48 +86,18 @@ include __DIR__ . "/includes/header.php";
         <div class="container">
           <div class="testi-supported__grid">
             <h2 class="testi-supported__title" data-aos="fade-up">
-              Supported by<br />SME Development Fund<br />since 2018
+              <?= $c['supported_title'] ?>
             </h2>
 
+            <?php foreach ($c['supported_cols'] as $col): ?>
             <div class="testi-supported__col" data-aos="fade-up">
+              <?php foreach ($col as $paragraph): ?>
               <p>
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
-                diam nonummy nibh euismod tincidunt ut laoreet dolore magna
-                aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nos
+                <?= $paragraph ?>
               </p>
-              <p>
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
-                diam nonummy nibh euismod tincidunt ut laoreet dolore magna
-                aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nos
-              </p>
+              <?php endforeach; ?>
             </div>
-
-            <div class="testi-supported__col" data-aos="fade-up">
-              <p>
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
-                diam nonummy nibh euismod tincidunt ut laoreet dolore magna
-                aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nos.
-                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
-                diam nonummy nibh euismod tincidunt.
-              </p>
-              <p>
-                Ut wisi enim ad minim veniam, quis nostrud exerci tation
-                ullamcorper suscipit lobortis
-              </p>
-            </div>
-
-            <div class="testi-supported__col" data-aos="fade-up">
-              <p>
-                nisl ut aliquip ex ea commodo consequat. Duis autem vel eum
-                iriure dolor in hendrerit in vulputate velit esse molestie
-                consequat, vel illum dolore eu feugiat.
-              </p>
-              <p>
-                Nulla facilisis at vero eros et accumsan et iusto odio dignissim
-                qui blandit praesent luptatum zzril delenit augue duis dolore te
-                feugait nulla facilisi.
-              </p>
-            </div>
+            <?php endforeach; ?>
           </div>
         </div>
       </section>
@@ -292,19 +107,18 @@ include __DIR__ . "/includes/header.php";
       <section class="testi-cta">
         <div class="container">
           <h2 class="testi-cta__title" data-aos="fade-up">
-            Be one of our successful clientele!
+            <?= $c['cta_title'] ?>
           </h2>
           <p class="testi-cta__text" data-aos="fade-up" data-aos-delay="150">
-            SMEF remains committed to supporting entrepreneurs and contributing
-            to the growth of a strong and sustainable SME sector in Oman..
+            <?= $c['cta_text'] ?>
           </p>
           <a href="#" class="testi-cta__btn" data-aos="fade-up" data-aos-delay="200">
-            Click to Apply
+            <?= $c['cta_btn'] ?>
           </a>
         </div>
       </section>
       <!-- /testi-cta -->
     </main>
 
-    
+
 <?php include __DIR__ . "/includes/footer.php"; ?>

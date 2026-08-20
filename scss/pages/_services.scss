@@ -47,7 +47,7 @@
     padding: 6rem 4rem;
     // Align with a centered 1600px container's left edge; clamped so it never
     // slides off-screen below 1600px.
-    left: max(0px, calc((100vw - 1600px) / 2));
+    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
   }
 
   // Green band that multiplies over the photo
@@ -55,7 +55,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100%;
     z-index: 3;
     background-color: var(--color-green);
@@ -209,7 +209,8 @@
     align-items: center;
     gap: clamp(18px, 2.5vw, 34px);
     margin-top: clamp(18px, 2.5vw, 28px);
-    padding: 7px 10px 7px 14px;
+    padding-block: 7px;
+    padding-inline: 14px 10px;
     border: 1px solid var(--color-red);
     color: var(--color-red);
     text-decoration: none;

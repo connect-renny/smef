@@ -1,0 +1,14 @@
+# Arabic lives at /ar/<page>.php but is served by the same templates as English.
+# Rewrite it back onto the real script and flag the language with ?lang=ar.
+RewriteEngine On
+
+# /ar/ and /ar → the Arabic home page
+RewriteRule ^ar/?$ index.php?lang=ar [QSA,L]
+
+# /ar/<page>.php → <page>.php?lang=ar
+RewriteRule ^ar/([a-z0-9-]+\.php)$ $1?lang=ar [QSA,L]
+
+# Assets are never language-prefixed; if something requests one under /ar/,
+# fall through to the real file rather than 404.
+RewriteRule ^ar/(assets/.*)$ $1 [L]
+RewriteRule ^ar/(favicon\.ico)$ $1 [L]

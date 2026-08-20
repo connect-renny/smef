@@ -63,7 +63,7 @@
 @media (max-width: 767px) {
   .media-hero__text {
     font-size: var(--fs-md);
-    text-align: left;
+    text-align: start;
   }
 
   .media-hero__brochure {
@@ -124,7 +124,7 @@
       font-size: clamp(1.1rem, 1.5vw, 1.5rem);
       text-decoration: underline;
       text-underline-offset: 2px;
-      border-right: 1px solid var(--dark-200);
+      border-inline-end: 1px solid var(--dark-200);
       @include transEase(color, ease);
 
       &:hover {
@@ -132,7 +132,7 @@
       }
 
       &:nth-child(4n) {
-        border-right: 0;
+        border-inline-end: 0;
       }
       &:nth-child(n + 5) {
         border-top: 1px solid var(--dark-200);
@@ -147,10 +147,10 @@
 
     a {
       &:nth-child(4n) {
-        border-right: 1px solid var(--dark-500);
+        border-inline-end: 1px solid var(--dark-500);
       }
       &:nth-child(2n) {
-        border-right: 0;
+        border-inline-end: 0;
       }
       &:nth-child(n + 3) {
         border-top: 1px solid var(--dark-500);
@@ -244,9 +244,9 @@
   }
 
   &--prev {
-    left: -8px;
+    inset-inline-start: -8px;
   }
   &--next {
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }

@@ -57,7 +57,7 @@
 
 .nav-main__caret {
   display: inline-block;
-  margin-left: 5px;
+  margin-inline-start: 5px;
   font-size: 0.68em;
   vertical-align: middle;
   transition: transform 0.25s ease;
@@ -66,7 +66,7 @@
 .nav-main__submenu {
   position: absolute;
   top: 100%;
-  left: 0;
+  inset-inline-start: 0;
   min-width: 224px;
   margin: 0;
   padding: 6px 0;
@@ -138,17 +138,22 @@
 .mobile-drawer {
   position: fixed;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: 320px;
   max-width: 85%;
   background-color: var(--color-bg);
-  border-left: 1px solid var(--color-border);
-  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+  border-inline-start: 1px solid var(--color-border);
+  // The drawer flies in from the trailing edge, so its shadow and its
+  // off-screen offset both have to change sign under RTL. transform and
+  // box-shadow have no logical form; --drawer-x carries the direction instead.
+  --drawer-x: 100%;
+  --drawer-shadow-x: -8px;
+  box-shadow: var(--drawer-shadow-x) 0 30px rgba(0, 0, 0, 0.12);
   z-index: 1100;
   display: flex;
   flex-direction: column;
-  transform: translateX(100%);
+  transform: translateX(var(--drawer-x));
   transition: transform 0.44s cubic-bezier(0.77, 0, 0.175, 1);
   overflow-y: auto;
   overflow-x: hidden;
@@ -199,6 +204,38 @@
     }
   }
 
+  // ── Language switch ─────────────────────────────────────────────────────
+  // Sits directly under the drawer head so it is visible without scrolling,
+  // and is drawn as a button — in the contact list it looked like another
+  // read-only detail rather than something to tap.
+  &__lang {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 24px 0;
+    min-height: 44px; // comfortable tap target
+    padding: 10px 16px;
+    border: 1px solid var(--color-red);
+    border-radius: 6px;
+    color: var(--color-red);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-base);
+    line-height: 1;
+    @include transEase(all, ease);
+
+    i {
+      font-size: 1.1em;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-red);
+      color: var(--white);
+    }
+  }
+
   // ── Nav list ────────────────────────────────────────────────────────────
   &__list {
     position: relative;
@@ -210,7 +247,8 @@
 
   &__item {
     opacity: 0;
-    transform: translateX(20px);
+    // Slides in from the drawer's own edge, so the sign follows --drawer-x.
+    transform: translateX(var(--drawer-item-x, 20px));
     // Fast collapse when closing
     transition:
       opacity 0.15s ease,
@@ -249,16 +287,20 @@
     padding: 12px 24px;
     @include transEase(color, ease);
 
-    // Left accent bar
+    // Accent bar on the leading edge
     &::before {
       content: "";
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: 50%;
       transform: translateY(-50%) scaleY(0);
       width: 3px;
       height: 55%;
-      border-radius: 0 3px 3px 0;
+      // Square against the drawer edge, rounded on the inner side.
+      border-start-start-radius: 0;
+      border-start-end-radius: 3px;
+      border-end-end-radius: 3px;
+      border-end-start-radius: 0;
       background-color: var(--color-red);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -327,7 +369,8 @@
 
   a {
     display: block;
-    padding: 10px 24px 10px 40px;
+    padding-block: 10px;
+    padding-inline: 40px 24px;
     color: var(--color-text);
     font-size: var(--fs-base);
     @include transEase(color, ease);
