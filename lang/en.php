@@ -56,14 +56,14 @@ return [
     'map_title'   => 'SME Development Fund location map',
     'branches'    => [
       [
-        'name'    => 'Salalah Branch',
-        'person'  => 'Mohammed Shabbir Akhter:',
-        'numbers' => '90160987 Tel: 23292419',
-      ],
-      [
         'name'    => 'Sohar Branch',
         'person'  => 'Ali Al Farsi:',
-        'numbers' => '96096175',
+        'numbers' => '9609 6175',
+      ],
+      [
+        'name'    => 'Salalah Branch',
+        'person'  => 'Manoj Nallamsetty:',
+        'numbers' => '7934 5874<br />Land line: 2329 2419',
       ],
     ],
   ],

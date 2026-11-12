@@ -58,14 +58,14 @@ return [
     'map_title'   => 'خريطة موقع صندوق تنمية المؤسسات الصغيرة والمتوسطة',
     'branches'    => [
       [
-        'name'    => 'فرع صلالة',
-        'person'  => 'محمد شبير أختر:',
-        'numbers' => '<span dir="ltr">90160987</span> هاتف: <span dir="ltr">23292419</span>',
-      ],
-      [
         'name'    => 'فرع صحار',
         'person'  => 'علي الفارسي:',
-        'numbers' => '<span dir="ltr">96096175</span>',
+        'numbers' => '<span dir="ltr">9609 6175</span>',
+      ],
+      [
+        'name'    => 'فرع صلالة',
+        'person'  => 'مانوج نالامسيتي:',
+        'numbers' => '<span dir="ltr">7934 5874</span><br />الهاتف الأرضي: <span dir="ltr">2329 2419</span>',
       ],
     ],
   ],

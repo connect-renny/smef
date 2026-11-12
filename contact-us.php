@@ -32,14 +32,14 @@ include __DIR__ . "/includes/header.php";
             </div>
 
             <!-- Head Office. Address lines come from lang/<lang>.php, shared
-                 with the contact block on the home/about/services pages. -->
+                 with the contact block on the other pages. -->
             <address class="contact-hero__col">
-              <strong><?= t('address.head_office') ?></strong><br />
+              <strong><?= t('address.head_office') ?></strong>
               <?= t('address.org') ?><br />
-              <?= t('address.pobox') ?>, <?= t('address.country') ?><br />
-              <?= t('address.floor') ?>, <?= t('address.mall') ?><br />
-              <?= t('address.district') ?><br />
-              <br />
+              <?= t('address.pobox') ?><br />
+              <?= t('address.country') ?><br />
+              <?= t('address.floor') ?><br />
+              <?= t('address.mall') ?>, <?= t('address.district') ?><br />
               <?= t('address.tel_label') ?>: <span dir="ltr"><?= t('contact.phone') ?></span><br />
               <?= t('address.email_label') ?>: <span dir="ltr"><?= t('contact.email') ?></span>
             </address>
@@ -48,29 +48,18 @@ include __DIR__ . "/includes/header.php";
             <div class="contact-hero__col">
               <?php foreach (tv('address.branches') as $branch): ?>
               <address class="contact-hero__branch">
-                <strong><?= $branch['name'] ?></strong><br />
+                <strong><?= $branch['name'] ?></strong>
                 <?= $branch['person'] ?><br />
                 <?= $branch['numbers'] ?>
               </address>
               <?php endforeach; ?>
             </div>
-
-            <!-- WhatsApp -->
-            <div class="contact-hero__whatsapp">
-              <a href="#">
-                <img
-                  src="<?= asset('assets/images/whatsapp-icon.png') ?>"
-                  alt="WhatsApp"
-                  class="contact-hero__wa-icon"
-                />
-                <span class="contact-hero__wa-label"><?= $c['whatsapp_label'] ?></span>
-                <span class="contact-hero__wa-number" dir="ltr"><?= $c['whatsapp_number'] ?></span>
-              </a>
-            </div>
           </div>
         </div>
       </section>
       <!-- /contact-hero -->
+
+<?php include __DIR__ . "/includes/map-band.php"; ?>
     </main>
 
 
