@@ -29,6 +29,13 @@
               </div>
             </div>
             <div class="products-stage__body">
+              <?php if (isset($stage['logo'])): ?>
+              <img
+                class="products-stage__logo"
+                src="<?= asset('assets/images/' . $stage['logo']) ?>"
+                alt="<?= $stage['logo_alt'] ?>"
+              />
+              <?php endif; ?>
               <h3 class="products-stage__title"><?= $stage['title'] ?></h3>
               <p class="products-stage__text">
                 <?= $stage['text'] ?>

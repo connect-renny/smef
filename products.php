@@ -14,7 +14,7 @@ include __DIR__ . "/includes/header.php";
           <video
             class="products-hero__video"
             src="<?= asset('assets/videos/hero-products.mp4') ?>"
-            poster="<?= asset('assets/images/hero-products-placeholder.jpg') ?>"
+            poster="<?= asset('assets/images/hero-products-poster.jpg') ?>"
             autoplay
             muted
             loop
@@ -158,6 +158,16 @@ include __DIR__ . "/includes/header.php";
             </div>
             <?php endforeach; ?>
           </div>
+
+          <!-- Apply badge, centred under the process (design) -->
+          <a href="#" class="products-apply__cta" data-aos="fade-up">
+            <img
+              src="<?= asset('assets/images/apply-badge-large.png') ?>"
+              alt="<?= t('footer.apply_alt') ?>"
+              width="579"
+              height="130"
+            />
+          </a>
         </div>
       </section>
       <!-- /products-apply -->

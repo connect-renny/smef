@@ -248,6 +248,8 @@ return [
     'stages' => [
       [
         'id'           => 'auto-finance',
+        'logo'         => 'retail/masar-logo.png',
+        'logo_alt'     => 'Masar — Auto Finance',
         'modifiers'    => 'products-stage--reverse products-stage--featured',
         'image'        => 'product-auto-finance.jpg',
         'alt'          => 'Salesman handing car keys to a customer at a dealership',
@@ -273,6 +275,8 @@ return [
       ],
       [
         'id'           => 'consumer-loans',
+        'logo'         => 'retail/mazaya-logo.png',
+        'logo_alt'     => 'Mazaya — Consumer Finance',
         'modifiers'    => 'products-stage--green',
         'image'        => 'product-consumer-loans.jpg',
         'alt'          => 'Couple shopping for home appliances in a showroom',
@@ -309,11 +313,11 @@ return [
         'In general, applicants should:',
       ],
       'list' => [
-        'Be Omani nationals or legally registered entities in the
+        'Be salaried individuals or legally registered entities in the
                   Sultanate of Oman',
         'Be a part of a small or medium enterprise or corporate sector',
         'Possess a valid business registration and relevant licenses
-                  (where applicable)',
+                  [where applicable]',
         'Demonstrate a viable business concept or operational business
                   activity',
         'Meet the financial and documentation requirements of the
@@ -340,7 +344,7 @@ return [
         'Review of required documents and supporting information',
         'Initial evaluation of the business concept or proposal',
         'Assessment based on SMEF criteria and program requirements',
-        'Meetings or discussions with the applicant, if required',
+        'Meetings or discussions with the applicant if required',
         'Final review and approval process',
         'Notification of application outcome and next steps',
       ],

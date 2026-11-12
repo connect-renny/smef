@@ -15,7 +15,8 @@
   display: flex;
   align-items: center;
   min-height: 376px;
-  height: clamp(376px, 42vw, 550px);
+  // Matches the 1920 × 670 film so it is barely cropped on wide screens.
+  height: clamp(376px, 34.9vw, 680px);
   overflow: hidden;
 
   // Full-bleed background — grayscale by default, full colour on hover.
@@ -269,6 +270,15 @@
     padding: clamp(32px, 5vw, 80px);
     background-color: var(--stage-gray);
     color: #fff;
+  }
+
+  // Product brand mark (Masar, Mazaya) above the title — white artwork on
+  // a transparent background, so it sits on either panel colour.
+  &__logo {
+    display: block;
+    width: clamp(160px, 19.8vw, 380px);
+    height: auto;
+    margin-bottom: clamp(12px, 1.2vw, 20px);
   }
 
   &__title {
@@ -559,31 +569,33 @@
     margin: 0 0 clamp(22px, 3vw, 34px);
   }
 
+  // Body copy at the site's common 20px; a blank line between paragraphs.
   &__text {
     color: var(--color-text-muted);
-    font-size: var(--fs-md); // 18px
-    line-height: 1.75;
+    font-size: var(--fs-lg); // 20px
+    line-height: 1.45;
     text-align: justify;
-    margin: 0 0 22px;
+    margin: 0 0 1.45em;
 
     &:last-child {
       margin-bottom: 0;
     }
   }
 
-  // Red-bullet list
+  // Red-bullet list — tight lines, as in the design
   &__list {
     list-style: none;
-    margin: 0 0 22px;
+    margin: 0 0 1.45em;
     padding: 0;
+    font-size: var(--fs-lg); // 20px
 
     li {
       position: relative;
       padding-inline-start: 30px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
       color: var(--color-text-muted);
-      font-size: var(--fs-md);
-      line-height: 1.5;
+      font-size: var(--fs-lg); // 20px
+      line-height: 1.45;
 
       &::before {
         content: "";
@@ -602,6 +614,25 @@
     }
   }
 
+  // "Click Here to Apply" badge, centred below the text
+  &__cta {
+    display: block;
+    width: clamp(260px, 30.5vw, 580px);
+    margin: clamp(48px, 5vw, 80px) auto 0;
+    @include transEase(transform);
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+    }
+  }
+
   // Green rule between the two blocks
   &__divider {
     max-width: 1180px;
@@ -614,7 +645,7 @@
 @media (max-width: 767px) {
   .products-apply__text,
   .products-apply__list li {
-    font-size: var(--fs-base);
+    font-size: var(--fs-md); // 18px
   }
 
   .products-apply__text {
