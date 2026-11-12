@@ -31,7 +31,7 @@
               <ul class="site-footer__column">
                 <li><a href="<?= url('special-initiatives.php') ?>"><?= t('footer.initiatives') ?></a></li>
                 <li><a href="<?= url('media.php') ?>"><?= t('footer.news') ?></a></li>
-                <li><a href="#"><?= t('footer.careers') ?></a></li>
+                <li><a href="<?= url('careers.php') ?>"><?= t('footer.careers') ?></a></li>
               </ul>
               <ul class="site-footer__column">
                 <li><a href="<?= url('contact-us.php') ?>"><?= t('footer.contact') ?></a></li>

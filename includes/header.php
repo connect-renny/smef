@@ -124,7 +124,7 @@
                     <a href="<?= url('media.php') ?>" class="nav-main__link"><?= t('nav.media') ?></a>
                   </li>
                   <li class="nav-main__item<?= ($activePage === 'careers') ? ' active' : '' ?>">
-                    <a href="#" class="nav-main__link"><?= t('nav.careers') ?></a>
+                    <a href="<?= url('careers.php') ?>" class="nav-main__link"><?= t('nav.careers') ?></a>
                   </li>
                   <li class="nav-main__item<?= ($activePage === 'contact') ? ' active' : '' ?>">
                     <a href="<?= url('contact-us.php') ?>" class="nav-main__link"><?= t('nav.contact') ?></a>
@@ -214,7 +214,7 @@
           <a href="<?= url('media.php') ?>" class="mobile-drawer__link"><?= t('nav.media') ?></a>
         </li>
         <li class="mobile-drawer__item<?= ($activePage === 'careers') ? ' active' : '' ?>">
-          <a href="#" class="mobile-drawer__link"><?= t('nav.careers') ?></a>
+          <a href="<?= url('careers.php') ?>" class="mobile-drawer__link"><?= t('nav.careers') ?></a>
         </li>
         <li class="mobile-drawer__item<?= ($activePage === 'contact') ? ' active' : '' ?>">
           <a href="<?= url('contact-us.php') ?>" class="mobile-drawer__link"><?= t('nav.contact') ?></a>
