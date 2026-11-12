@@ -10,7 +10,8 @@
 return [
   'page_title'   => 'من نحن — صندوق تنمية المؤسسات الصغيرة والمتوسطة',
 
-  'hero_title'   => 'دعم ريادة الأعمال وتمكين النمو المستدام
+  'hero_title'    => 'تمكين الأفكار<br /> عبر التمويل<br /> والتطوير والإرشاد',
+  'hero_subtitle' => 'دعم ريادة الأعمال<br /> وتمكين النمو المستدام<br />
               للمؤسسات في سلطنة عُمان',
 
   'intro_title'  => 'عن صندوق تنمية المؤسسات الصغيرة والمتوسطة',
@@ -66,76 +67,92 @@ return [
     ],
   ],
 
+  'shareholders_title' => 'المساهمون',
+  'shareholders' => [
+    ['name' => 'جهاز الاستثمار العُماني',                     'logo' => 'oman-investment-authority.png'],
+    ['name' => 'بنك مسقط',                                   'logo' => 'bank-muscat.png'],
+    ['name' => 'مؤسسة عمر الزواوي ش.م.م','logo' => 'omar-zawawi-establishment.png'],
+    ['name' => 'مجموعة مسقط أوفرسيز',                        'logo' => 'muscat-overseas-group.png'],
+    ['name' => 'محسن حيدر درويش ش.م.م',                      'logo' => 'mohsin-haider-darwish.png'],
+    ['name' => 'الشركة العمانية لتنمية الاستثمارات الوطنية (تنمية)', 'logo' => 'tanmia.png'],
+    ['name' => 'حماية',                                      'logo' => 'himaya.png'],
+  ],
+
   'board_title' => 'مجلس الإدارة',
   'board' => [
     [
-      'image' => 'directors-thumb-01.jpg',
+      'image' => 'board/haitham-al-salmi.jpg',
+      'name'  => 'هيثم سالم يوسف السالمي',
+      'role'  => 'رئيس مجلس الإدارة',
+    ],
+    [
+      'image' => 'board/saleem-al-zawawi.jpg',
       'name'  => 'سليم قاسم أحمد الزواوي',
-      'role'  => 'رئيس اللجنة التنفيذية',
+      'role'  => 'نائب رئيس مجلس الإدارة',
     ],
     [
-      'image' => 'directors-thumb-02.jpg',
-      'name'  => 'محمود محمد خلف الخاطري',
-      'role'  => 'نائب الرئيس وعضو اللجنة التنفيذية',
-    ],
-    [
-      'image' => 'directors-thumb-03.jpg',
-      'name'  => 'فاطمة عبدالرحيم حمدان المعمانية',
-      'role'  => 'عضو مجلس الإدارة ورئيسة لجنة التدقيق',
-    ],
-    [
-      'image' => 'directors-thumb-04.jpg',
-      'name'  => 'عباس حسن اللواتي',
-      'role'  => 'عضو مجلس الإدارة وعضو لجنة التدقيق',
-    ],
-    [
-      'image' => 'directors-thumb-05.jpg',
-      'name'  => 'أسعد سالم حامد الحسني',
-      'role'  => 'عضو مجلس الإدارة وعضو لجنة التدقيق',
-    ],
-    [
-      'image' => 'directors-thumb-06.jpg',
+      'image' => 'board/mohammed-al-kharusi.jpg',
       'name'  => 'محمد عبدالله محمد الخروصي',
-      'role'  => 'عضو مجلس الإدارة وعضو اللجنة التنفيذية',
+      'role'  => 'عضو مجلس الإدارة ورئيس لجنة التدقيق',
     ],
     [
-      'image' => 'directors-thumb-07.jpg',
-      'name'  => 'عبدالله حميد سعيد المعمري',
-      'role'  => 'عضو مجلس الإدارة وعضو اللجنة التنفيذية',
+      'image' => 'board/mahmood-al-khatri.jpg',
+      'name'  => 'محمود محمد خلف الخاطري',
+      'role'  => 'عضو مجلس الإدارة',
+    ],
+    [
+      'image' => 'board/fatma-al-maimani.jpg',
+      'name'  => 'فاطمة عبدالرحيم حمدان الميمني',
+      'role'  => 'عضو مجلس الإدارة',
+    ],
+    [
+      'image' => 'board/areej-al-touqi.jpg',
+      'name'  => 'أريج أحمد سعيد الطوقي',
+      'role'  => 'عضو مجلس الإدارة',
+    ],
+    [
+      'image' => 'board/ali-al-balushi.jpg',
+      'name'  => 'علي أحمد علي البلوشي',
+      'role'  => 'عضو مجلس الإدارة',
     ],
   ],
 
   'management_title' => 'الإدارة التنفيذية',
   'management' => [
     [
-      'image' => 'management-thumb-01.jpg',
+      'image' => 'management/salah-al-maawali.jpg',
       'name'  => 'صلاح هلال المعولي',
       'role'  => 'الرئيس التنفيذي',
     ],
     [
-      'image' => 'management-thumb-02.jpg',
-      'name'  => 'إل. آر. شارما',
-      'role'  => 'رئيس الشؤون المالية',
+      'image' => 'management/lr-sharma.jpg',
+      'name'  => 'ل. ر. شارما',
+      'role'  => 'المدير المالي',
     ],
     [
-      'image' => 'management-thumb-03.jpg',
+      'image' => 'management/rajesh-ghosh.jpg',
       'name'  => 'راجيش غوش',
       'role'  => 'المدير العام للتسويق وتطوير الأعمال',
     ],
     [
-      'image' => 'management-thumb-04.jpg',
-      'name'  => 'عتبة عبدالله الحرملي',
-      'role'  => 'رئيس أكاديمية عُمان للمؤسسات الصغيرة والمتوسطة',
-    ],
-    [
-      'image' => 'management-thumb-05.jpg',
+      'image' => 'management/yahya-al-siyabi.jpg',
       'name'  => 'يحيى صالح راشد السيابي',
-      'role'  => 'المدير الرئيسي للتسويق',
+      'role'  => 'المدير الأول - التسويق',
     ],
     [
-      'image' => 'management-thumb-06.jpg',
-      'name'  => 'علي محمد الفارسي',
+      'image' => 'management/bader-al-hinai.jpg',
+      'name'  => 'بدر الهنائي',
+      'role'  => 'رئيس الموارد البشرية والشؤون الإدارية',
+    ],
+    [
+      'image' => 'management/mohammed-al-farsi.jpg',
+      'name'  => 'محمد الفارسي',
       'role'  => 'مدير فرع صحار',
+    ],
+    [
+      'image' => 'management/manoj-nallamsetty.jpg',
+      'name'  => 'مانوج نالامسيتي',
+      'role'  => 'مدير فرع صلالة',
     ],
   ],
 ];

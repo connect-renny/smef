@@ -10,7 +10,18 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ HERO ═════════════════════════════════════ -->
       <section class="about-hero">
         <div class="about-hero__bg">
-          <img src="<?= asset('assets/images/hero-about-us.jpg') ?>" alt="" />
+          <!-- Looping film; the poster (its first frame) covers the frame until
+               playback starts. -->
+          <video
+            src="<?= asset('assets/videos/hero-about.mp4') ?>"
+            poster="<?= asset('assets/images/hero-about-poster.jpg') ?>"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
         </div>
 
         <div class="about-hero__inner">
@@ -19,6 +30,9 @@ include __DIR__ . "/includes/header.php";
             <h1 class="about-hero__title">
               <?= $c['hero_title'] ?>
             </h1>
+            <p class="about-hero__subtitle">
+              <?= $c['hero_subtitle'] ?>
+            </p>
           </div>
         </div>
       </section>
@@ -96,7 +110,7 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ OUR VALUES ═══════════════════════════════ -->
       <section class="about-values">
         <div class="about-values__banner">
-          <img src="<?= asset('assets/images/our-values.jpg') ?>" alt="" />
+          <img src="<?= asset('assets/images/our-values-handshake.jpg') ?>" alt="" />
           <span class="about-values__quote" aria-hidden="true">&ldquo;</span>
         </div>
 
@@ -119,12 +133,35 @@ include __DIR__ . "/includes/header.php";
       </section>
       <!-- /our-values -->
 
+      <!-- ═══════════════════════════ SHARE HOLDERS ═══════════════════════════ -->
+      <section class="about-shareholders" id="shareholders">
+        <div class="container">
+          <h2 class="about-shareholders__title" data-aos="fade-up">
+            <?= $c['shareholders_title'] ?>
+          </h2>
+
+          <ul class="about-shareholders__list" data-aos="fade-up">
+            <?php foreach ($c['shareholders'] as $holder): ?>
+            <?php
+              $logo = 'assets/images/shareholders/' . $holder['logo'];
+              $size = @getimagesize(__DIR__ . '/' . $logo);
+            ?>
+            <li class="about-shareholders__item">
+              <img
+                src="<?= asset($logo) ?>"
+                alt="<?= $holder['name'] ?>"
+                <?php if ($size): ?>width="<?= $size[0] ?>" height="<?= $size[1] ?>"<?php endif; ?>
+                loading="lazy"
+              />
+            </li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      </section>
+      <!-- /shareholders -->
+
       <!-- ═══════════════════════════ BOARD OF DIRECTORS ═══════════════════════ -->
       <section class="about-board" id="board">
-        <div class="about-board__banner">
-          <img src="<?= asset('assets/images/board-directors.jpg') ?>" alt="" />
-        </div>
-
         <div class="container">
           <h2 class="about-board__title" data-aos="fade-up">
             <?= $c['board_title'] ?>
@@ -150,10 +187,6 @@ include __DIR__ . "/includes/header.php";
 
       <!-- ═══════════════════════════ MANAGEMENT TEAM ══════════════════════════ -->
       <section class="about-management" id="management">
-        <div class="about-management__banner">
-          <img src="<?= asset('assets/images/management-team.jpg') ?>" alt="" />
-        </div>
-
         <div class="container">
           <h2 class="about-management__title" data-aos="fade-up">
             <?= $c['management_title'] ?>
