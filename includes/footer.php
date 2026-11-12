@@ -4,6 +4,16 @@
     <footer class="site-footer">
       <div class="site-footer__top">
         <div class="site-footer__inner">
+          <!-- Apply badge, top corner of the red band (design) -->
+          <a href="#" class="site-footer__apply">
+            <img
+              src="<?= asset('assets/images/apply-badge.png') ?>"
+              alt="<?= t('footer.apply_alt') ?>"
+              width="299"
+              height="77"
+            />
+          </a>
+
           <h2 class="site-footer__title"><?= t('footer.title') ?></h2>
 
           <div class="site-footer__grid">
@@ -14,15 +24,16 @@
                 <li><a href="<?= url('about.php#vision') ?>"><?= t('footer.vision') ?></a></li>
               </ul>
               <ul class="site-footer__column">
+                <li><a href="<?= url('about.php#shareholders') ?>"><?= t('footer.shareholders') ?></a></li>
                 <li><a href="<?= url('about.php#board') ?>"><?= t('footer.board') ?></a></li>
                 <li><a href="<?= url('about.php#management') ?>"><?= t('footer.management') ?></a></li>
               </ul>
               <ul class="site-footer__column">
-                <li><a href="<?= url('products.php') ?>"><?= t('footer.four_point') ?></a></li>
+                <li><a href="<?= url('special-initiatives.php') ?>"><?= t('footer.initiatives') ?></a></li>
                 <li><a href="<?= url('media.php') ?>"><?= t('footer.news') ?></a></li>
+                <li><a href="#"><?= t('footer.careers') ?></a></li>
               </ul>
               <ul class="site-footer__column">
-                <li><a href="#"><?= t('footer.careers') ?></a></li>
                 <li><a href="<?= url('contact-us.php') ?>"><?= t('footer.contact') ?></a></li>
                 <li><a href="#"><?= t('footer.application') ?></a></li>
               </ul>

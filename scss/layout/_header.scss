@@ -1,4 +1,9 @@
 // ─── Header ───────────────────────────────────────────────────────────────────
+// Grey used for the header's contact text, icon discs and nav links (design).
+:root {
+  --color-header-text: #636466;
+}
+
 .header {
   position: relative;
   z-index: 1000;
@@ -30,7 +35,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 // ─── Top contact bar ──────────────────────────────────────────────────────────
@@ -38,16 +43,16 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 40px;
+  gap: 48px;
 }
 
 .contact-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--color-text-muted);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
+  gap: 8px;
+  color: var(--color-header-text);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-normal);
   white-space: nowrap;
   @include transEase(color, ease);
 
@@ -56,15 +61,22 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background-color: #404040;
+    background-color: var(--color-header-text);
 
     img {
       width: 14px;
       height: 14px;
       display: block;
+    }
+
+    // Font icons (the language switch globe) sit white on the grey disc.
+    i {
+      color: var(--white);
+      font-size: 13px;
+      line-height: 1;
     }
   }
 
@@ -78,13 +90,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 24px;
 }
 
 .header__utils {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   flex-shrink: 0;
 }
 
@@ -92,7 +103,7 @@
 .header__social {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 20px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -101,10 +112,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
-    background-color: #333;
+    background-color: var(--color-header-text);
     color: var(--white);
     font-size: 13px;
     @include transEase(background-color, ease);
@@ -120,10 +131,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #9d9fa2;
+  border-radius: 0;
   background-color: var(--white);
   @include transEase(border-color, ease);
 
@@ -138,7 +149,7 @@
     padding: 0;
     border: none;
     background: none;
-    color: var(--color-text-muted);
+    color: var(--color-header-text);
     font-size: 16px;
     cursor: pointer;
   }
@@ -146,16 +157,16 @@
   &-input {
     flex: 1;
     min-width: 0;
-    width: 180px;
+    width: 150px;
     border: none;
     outline: none;
     background: none;
     color: var(--color-text);
     font-family: inherit;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-base);
 
     &::placeholder {
-      color: var(--color-text-muted);
+      color: var(--color-header-text);
     }
 
     // Hide the native search clear (X) control
@@ -320,6 +331,10 @@
 
 // ─── Responsive ───────────────────────────────────────────────────────────────
 @media (max-width: 1600px) {
+  .header__topbar {
+    gap: 32px;
+  }
+
   .header__search-input {
     width: 125px;
   }
@@ -327,24 +342,29 @@
 // Tablet / small desktop — tighten spacing before collapsing
 @media (max-width: 1200px) {
   .header__topbar {
-    gap: 24px;
+    gap: 20px;
   }
 
-  .header__bar {
-    gap: 16px;
+  .contact-item {
+    font-size: var(--fs-sm);
   }
 
   .header__utils {
     gap: 14px;
   }
 
+  .header__social {
+    gap: 10px;
+  }
+
   .header__search-input {
-    width: 120px;
+    width: 100px;
   }
 }
 
-// Collapse to hamburger
-@media (max-width: 991px) {
+// Collapse to hamburger. Eight menu items at full size no longer fit on one
+// line below 1200px, so the drawer takes over there.
+@media (max-width: 1199px) {
   .header {
     padding: 14px 0;
   }

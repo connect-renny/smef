@@ -61,35 +61,7 @@
                 </span>
                 <span class="contact-item__text"><?= t('lang.switch_label') ?></span>
               </a>
-            </div>
 
-            <!-- Main nav bar -->
-            <div class="header__bar">
-              <nav class="nav-main" aria-label="<?= t('nav.label') ?>">
-                <ul class="nav-main__list">
-                  <li class="nav-main__item<?= ($activePage === 'home') ? ' active' : '' ?>">
-                    <a href="<?= url('index.php') ?>" class="nav-main__link"><?= t('nav.home') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'about') ? ' active' : '' ?>">
-                    <a href="<?= url('about.php') ?>" class="nav-main__link"><?= t('nav.about') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'products' || $activePage === 'product-detail') ? ' active' : '' ?>">
-                    <a href="<?= url('products.php') ?>" class="nav-main__link"><?= t('nav.products') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'services') ? ' active' : '' ?>">
-                    <a href="<?= url('services.php') ?>" class="nav-main__link"><?= t('nav.services') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'testimonials') ? ' active' : '' ?>">
-                    <a href="<?= url('testimonials.php') ?>" class="nav-main__link"><?= t('nav.testimonials') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'media') ? ' active' : '' ?>">
-                    <a href="<?= url('media.php') ?>" class="nav-main__link"><?= t('nav.media') ?></a>
-                  </li>
-                  <li class="nav-main__item<?= ($activePage === 'contact') ? ' active' : '' ?>">
-                    <a href="<?= url('contact-us.php') ?>" class="nav-main__link"><?= t('nav.contact') ?></a>
-                  </li>
-                </ul>
-              </nav>
               <div class="header__utils">
                 <!-- Social -->
                 <ul class="header__social">
@@ -127,6 +99,38 @@
                   />
                 </form>
               </div>
+            </div>
+
+            <!-- Main nav bar -->
+            <div class="header__bar">
+              <nav class="nav-main" aria-label="<?= t('nav.label') ?>">
+                <ul class="nav-main__list">
+                  <li class="nav-main__item<?= ($activePage === 'home') ? ' active' : '' ?>">
+                    <a href="<?= url('index.php') ?>" class="nav-main__link"><?= t('nav.home') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'about') ? ' active' : '' ?>">
+                    <a href="<?= url('about.php') ?>" class="nav-main__link"><?= t('nav.about') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'products' || $activePage === 'product-detail') ? ' active' : '' ?>">
+                    <a href="<?= url('products.php') ?>" class="nav-main__link"><?= t('nav.products') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'initiatives') ? ' active' : '' ?>">
+                    <a href="<?= url('special-initiatives.php') ?>" class="nav-main__link"><?= t('nav.services') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'testimonials') ? ' active' : '' ?>">
+                    <a href="<?= url('testimonials.php') ?>" class="nav-main__link"><?= t('nav.testimonials') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'media') ? ' active' : '' ?>">
+                    <a href="<?= url('media.php') ?>" class="nav-main__link"><?= t('nav.media') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'careers') ? ' active' : '' ?>">
+                    <a href="#" class="nav-main__link"><?= t('nav.careers') ?></a>
+                  </li>
+                  <li class="nav-main__item<?= ($activePage === 'contact') ? ' active' : '' ?>">
+                    <a href="<?= url('contact-us.php') ?>" class="nav-main__link"><?= t('nav.contact') ?></a>
+                  </li>
+                </ul>
+              </nav>
             </div>
           </div>
 
@@ -200,14 +204,17 @@
         <li class="mobile-drawer__item<?= ($activePage === 'products' || $activePage === 'product-detail') ? ' active' : '' ?>">
           <a href="<?= url('products.php') ?>" class="mobile-drawer__link"><?= t('nav.products') ?></a>
         </li>
-        <li class="mobile-drawer__item<?= ($activePage === 'services') ? ' active' : '' ?>">
-          <a href="<?= url('services.php') ?>" class="mobile-drawer__link"><?= t('nav.services') ?></a>
+        <li class="mobile-drawer__item<?= ($activePage === 'initiatives') ? ' active' : '' ?>">
+          <a href="<?= url('special-initiatives.php') ?>" class="mobile-drawer__link"><?= t('nav.services') ?></a>
         </li>
         <li class="mobile-drawer__item<?= ($activePage === 'testimonials') ? ' active' : '' ?>">
           <a href="<?= url('testimonials.php') ?>" class="mobile-drawer__link"><?= t('nav.testimonials') ?></a>
         </li>
         <li class="mobile-drawer__item<?= ($activePage === 'media') ? ' active' : '' ?>">
           <a href="<?= url('media.php') ?>" class="mobile-drawer__link"><?= t('nav.media') ?></a>
+        </li>
+        <li class="mobile-drawer__item<?= ($activePage === 'careers') ? ' active' : '' ?>">
+          <a href="#" class="mobile-drawer__link"><?= t('nav.careers') ?></a>
         </li>
         <li class="mobile-drawer__item<?= ($activePage === 'contact') ? ' active' : '' ?>">
           <a href="<?= url('contact-us.php') ?>" class="mobile-drawer__link"><?= t('nav.contact') ?></a>
