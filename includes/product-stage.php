@@ -16,6 +16,9 @@
             <?php if (isset($stage['modal_accent'])): ?>
             data-modal-accent="<?= $stage['modal_accent'] ?>"
             <?php endif; ?>
+            <?php if (isset($stage['modal_logo'])): ?>
+            data-modal-logo="<?= asset('assets/images/' . $stage['modal_logo']) ?>"
+            <?php endif; ?>
             <?php if (isset($stage['modal_title'])): ?>
             data-modal-title="<?= htmlspecialchars($stage['modal_title'], ENT_QUOTES, 'UTF-8') ?>"
             <?php endif; ?>

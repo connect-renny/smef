@@ -424,6 +424,7 @@ if (document.querySelector(".guarantees-swiper")) {
   var dialog = modal.querySelector(".product-modal__dialog");
   var imgEl = modal.querySelector(".product-modal__img");
   var crumbEl = modal.querySelector(".product-modal__breadcrumb");
+  var brandEl = modal.querySelector(".product-modal__brand");
   var titleEl = modal.querySelector(".product-modal__title");
   var bodyEl = modal.querySelector(".product-modal__body");
   var scrollEl = modal.querySelector(".product-modal__scroll");
@@ -433,6 +434,78 @@ if (document.querySelector(".guarantees-swiper")) {
   var crumbRoot = modal.getAttribute("data-modal-crumb-root") || "Products";
 
   var ACCENTS = ["red", "green", "gray", "white"];
+
+  // ── Photo loading ─────────────────────────────────────────────────────────
+  // The modal reuses one <img>. Swapping its src leaves the previous product's
+  // photo on screen until the new file arrives, so the photo is hidden the
+  // moment the src changes and shown again only when that exact file has
+  // loaded and decoded. `photoToken` drops a late load from a product the
+  // visitor has already moved past.
+  var photoToken = 0;
+  var preloaded = {};
+
+  function preload(src) {
+    if (!src || preloaded[src]) return;
+    preloaded[src] = true;
+    var img = new Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+
+  function showPhoto(src, alt) {
+    var token = ++photoToken;
+    imgEl.alt = alt;
+    if (!src) return;
+    if (imgEl.getAttribute("src") === src && imgEl.complete) {
+      imgEl.classList.remove("is-loading");
+      return;
+    }
+
+    imgEl.classList.add("is-loading");
+    imgEl.src = src;
+
+    function reveal() {
+      if (token === photoToken) imgEl.classList.remove("is-loading");
+    }
+    if (imgEl.decode) {
+      imgEl.decode().then(reveal, reveal); // reject = broken file; don't hide forever
+    } else if (imgEl.complete) {
+      reveal();
+    } else {
+      imgEl.addEventListener("load", reveal, { once: true });
+      imgEl.addEventListener("error", reveal, { once: true });
+    }
+  }
+
+  // Warm the cache: a product's photo as soon as the visitor points at or
+  // focuses its "Learn More", and every photo once the page is idle.
+  function triggerSrc(el) {
+    var article = el.closest("article[data-modal-img]");
+    return article ? article.getAttribute("data-modal-img") : "";
+  }
+  ["pointerover", "focusin", "touchstart"].forEach(function (type) {
+    document.addEventListener(
+      type,
+      function (e) {
+        var btn = e.target.closest &&
+          e.target.closest(".products-stage__btn, .guarantee-card__btn");
+        if (btn) preload(triggerSrc(btn));
+      },
+      { passive: true }
+    );
+  });
+  function preloadAll() {
+    document.querySelectorAll("article[data-modal-img]").forEach(function (a) {
+      preload(a.getAttribute("data-modal-img"));
+    });
+  }
+  window.addEventListener("load", function () {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(preloadAll, { timeout: 4000 });
+    } else {
+      setTimeout(preloadAll, 2000);
+    }
+  });
 
   function openModal(btn) {
     var article = btn.closest("article");
@@ -458,9 +531,10 @@ if (document.querySelector(".guarantees-swiper")) {
     }
 
     // Per-product artwork; the INMA logo is baked into each modal image
-    var src = article.getAttribute("data-modal-img");
-    if (src) imgEl.src = src;
-    imgEl.alt = title ? title.textContent.trim() : "";
+    showPhoto(
+      article.getAttribute("data-modal-img"),
+      title ? title.textContent.trim() : ""
+    );
 
     // Colour panel — red / green / gray, per the approved design
     var accent = article.getAttribute("data-modal-accent") || "red";
@@ -475,6 +549,14 @@ if (document.querySelector(".guarantees-swiper")) {
       crumbRoot +
       " &nbsp;<span>|</span>&nbsp; " +
       (category ? category + " &nbsp;<span>|</span>" : "");
+
+    // Brand mark (Masar, Mazaya) — only products that have one show it
+    if (brandEl) {
+      var logo = article.getAttribute("data-modal-logo");
+      brandEl.hidden = !logo;
+      brandEl.src = logo || "";
+      brandEl.alt = logo && title ? title.textContent.trim() : "";
+    }
 
     // The panel is narrow, so titles carry their own line breaks
     var titleOverride = article.getAttribute("data-modal-title");

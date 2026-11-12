@@ -225,7 +225,12 @@ include __DIR__ . "/includes/header.php";
             </div>
 
             <div class="product-modal__main">
-              <p class="product-modal__breadcrumb"></p>
+              <!-- Breadcrumb, plus the product's own brand mark (Masar,
+                   Mazaya) on the far side when it has one -->
+              <div class="product-modal__head">
+                <p class="product-modal__breadcrumb"></p>
+                <img class="product-modal__brand" src="" alt="" hidden />
+              </div>
               <div class="product-modal__body"></div>
             </div>
           </div>

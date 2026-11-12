@@ -212,8 +212,8 @@ return [
                         demonstrates your company&rsquo;s financial credibility and
                         commitment to fulfilling the tender requirements, giving
                         clients greater confidence in your proposal. By
-                        supporting your tender submissions, Inma (SME
-                        Development Fund) helps position your business to
+                        supporting your tender submissions, Inma [SME
+                        Development Fund] helps position your business to
                         compete for larger projects and seize new growth
                         opportunities.',
       ],
@@ -255,6 +255,8 @@ return [
         'alt'          => 'Salesman handing car keys to a customer at a dealership',
         'modal_img'    => 'modal-auto-finance.jpg',
         'modal_accent' => 'red',
+        'modal_title'  => 'Masar<br />Auto<br />Finance',
+        'modal_logo'   => 'retail/masar-logo-color.png',
         'title'        => 'Auto<br />Finance',
         'text'         => 'Financing your new &amp; used vehicles, providing flexible
                 financing for personal, commercial fleets, and electric vehicles
@@ -282,6 +284,8 @@ return [
         'alt'          => 'Couple shopping for home appliances in a showroom',
         'modal_img'    => 'modal-consumer-loans.jpg',
         'modal_accent' => 'green',
+        'modal_title'  => 'Mazaya<br />Consumer<br />Loans',
+        'modal_logo'   => 'retail/mazaya-logo-color.png',
         'title'        => 'Consumer<br />Loans',
         'text'         => 'Providing consumer &amp; lifestyle financing which includes
                 electronic items, furniture etc. or any items to enhance your
