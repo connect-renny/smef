@@ -2331,6 +2331,9 @@ html {
   color: #3f3f3f;
   font-weight: var(--fw-bold);
 }
+.about-intro__text + .about-intro__text {
+  margin-top: 1em;
+}
 
 @media (max-width: 767px) {
   .about-intro__text {
@@ -3933,7 +3936,7 @@ body.product-modal-open {
   }
 }
 .si-container {
-  width: min(1160px, 100% - 48px);
+  width: min(1600px, 100% - 48px);
   margin-inline: auto;
 }
 

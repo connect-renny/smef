@@ -154,6 +154,11 @@
       color: #3f3f3f;
       font-weight: var(--fw-bold);
     }
+
+    // A blank line between paragraphs
+    & + & {
+      margin-top: 1em;
+    }
   }
 }
 

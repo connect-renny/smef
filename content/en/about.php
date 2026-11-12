@@ -10,13 +10,38 @@ return [
   'hero_subtitle' => 'Supporting entrepreneurship<br /> and enabling Sustainable<br />
               Business Growth in Oman',
 
-  'intro_title'  => 'About SME Development Fund',
-  'intro_text'   => 'The <strong>SME Development Fund (SMEF)</strong> was established to
-            support the development of small and medium enterprises in the
-            Sultanate of Oman. Since its inception, SMEF has played a key role
-            in empowering entrepreneurs through structured financing,
-            development programmes, and advisory support &mdash; working closely
-            with them to build sustainable and successful businesses.',
+  'intro_title'  => 'About INMA [SME Development Fund]',
+  // One entry per paragraph (PM's copy from the live site).
+  'intro_text'   => [
+    'Established in 2014, <strong>INMA, SME Development Fund [SMEF]</strong>
+            continues to play an important role in supporting the development
+            and growth of Oman&rsquo;s SME sector, in line with the objectives
+            of Oman Vision 2040. Since inception, SMEF has financed more than
+            1000 distinct businesses with over 2,500 transactions, with a
+            cumulative financing exceeding OMR 250 million.',
+    'In addition to financing SMEs, the fund has undertaken several
+            initiatives to strengthen Oman&rsquo;s broader entrepreneurship and
+            business ecosystem. These include reaching 41,000+ students across
+            40+ universities, establishing 23 campus clubs and 4 campus
+            companies, developing international academic linkages, and providing
+            capability-building programmes for 86 faculty members and more than
+            820 defence personnel.',
+    'INMA SME Development Fund [SMEF] has also supported 750+ SMEs through
+            subsidised loans of OMR 60+ million and interest subsidies exceeding
+            OMR 6 million, while contributing to improvements in corporate
+            governance through partnerships with leading professional firms such
+            as KPMG, BDO and others.',
+    'Through initiatives including the Local Community Contractors [LCC]
+            framework, Masar and Riyada, the Fund has supported greater
+            participation of local businesses in national supply chains. In
+            addition, SMEF&rsquo;s CEO and Leadership Forums have engaged more
+            than 2,400 business leaders through six major forums, featuring
+            internationally recognised experts. The Fund&rsquo;s strong
+            operating performance is underpinned by prudent risk management and
+            disciplined financial management. SMEF has remained profitable since
+            inception and has maintained a consistent track record of annual
+            dividend distributions to its shareholders.',
+  ],
 
   'vision_alt'   => 'SMEF officials at a ribbon-cutting ceremony',
   'vision_title' => 'Our<br />Vision',

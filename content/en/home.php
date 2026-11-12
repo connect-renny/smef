@@ -26,26 +26,27 @@ return [
   'featured' => [
     [
       'image' => 'featured-product.jpg',
-      'alt'   => 'SMEF advisors reviewing financing documents with an entrepreneur',
+      'alt'   => 'INMA advisors reviewing financing documents with an entrepreneur',
       'label' => '[ Featured Product ]',
       'title' => 'Financing Solutions<br class="d-none d-lg-inline" />
                     for Growing Businesses',
-      'text'  => 'SMEF offers tailored financing solutions designed to support
-                    entrepreneurs at different stages of their business journey,
-                    helping them expand, innovate, and achieve long-term
-                    sustainability.',
+      'text'  => 'INMA [SMEF] offers tailor made financing solutions designed to
+                    support entrepreneurs at different stages of their business
+                    journey, helping them expand, innovate, diversify and achieve
+                    long-term sustainability.',
       'cta'   => 'View Products',
       'href'  => 'products.php',
     ],
     [
       'image' => 'featured-services.jpg',
-      'alt'   => 'SMEF staff assisting a business owner at a desk',
+      'alt'   => 'INMA staff assisting a business owner at a desk',
       'label' => '[ Featured Services ]',
       'title' => 'Supporting Businesses<br class="d-none d-lg-inline" />
                     Beyond Funding',
-      'text'  => 'In addition to financing, SMEF provides advisory services,
-                    training programs, and ongoing support to help entrepreneurs
-                    strengthen their operations and achieve sustainable growth.',
+      'text'  => 'In addition to financing, INMA [SMEF] provides advisory
+                    services, training programs, and ongoing support to help
+                    entrepreneurs strengthen their business operations and achieve
+                    sustainable growth.',
       'cta'   => 'View Services',
       'href'  => 'services.php',
     ],
@@ -85,44 +86,44 @@ return [
   ],
 
   'faq_title'    => 'Frequently Asked Questions',
-  'faq_subtitle' => 'Find answers to commonly asked questions about SME Development
-              Fund (SMEF), including our products, services, and how we support
+  'faq_subtitle' => 'Find answers to commonly asked questions about INMA [SME Development
+              Fund], including our products, services, and how we support
               entrepreneurs across Oman.',
   'faq' => [
     [
-      'q' => 'What is the SME Development Fund (SMEF)?',
-      'a' => 'The SME Development Fund (SMEF) is an Omani fund dedicated
+      'q' => 'What is INMA [SME Development Fund]?',
+      'a' => 'The INMA [SME Development Fund] is an Omani fund dedicated
                     to empowering entrepreneurs and supporting the growth of
                     small and medium enterprises across the Sultanate through
                     financing, development programs, and advisory support.',
     ],
     [
-      'q' => 'Who can apply for SMEF support?',
+      'q' => 'Who can apply for INMA loans facilities?',
       'a' => 'Omani entrepreneurs and registered small and medium
                     enterprises looking to start, expand, or strengthen their
-                    businesses can apply for SMEF support.',
+                    businesses can apply for INMA support.',
     ],
     [
-      'q' => 'What types of support does SMEF provide?',
-      'a' => 'SMEF provides tailored financing, development programs,
+      'q' => 'What types of support does INMA provide?',
+      'a' => 'INMA provides tailored financing, development programs,
                     training, and ongoing advisory services designed to support
                     businesses at every stage of their journey.',
     ],
     [
-      'q' => 'Does SMEF only provide funding?',
-      'a' => 'No. Beyond funding, SMEF offers advisory services, training
+      'q' => 'Does INMA only provide funding?',
+      'a' => 'No. Beyond funding, INMA offers advisory services, training
                     programs, and continuous support to help entrepreneurs build
                     sustainable and successful businesses.',
     ],
     [
-      'q' => 'How can I apply for SMEF programs or financing?',
+      'q' => 'How can I apply for INMA programs or financing?',
       'a' => 'You can apply through our facility application form or by
                     contacting our team directly, who will guide you through the
                     requirements and process.',
     ],
     [
-      'q' => 'What sectors does SMEF support?',
-      'a' => 'SMEF supports a wide range of sectors across the Omani
+      'q' => 'What sectors does INMA support?',
+      'a' => 'INMA supports a wide range of sectors across the Omani
                     economy, prioritising enterprises with strong growth
                     potential and lasting economic impact.',
     ],
@@ -139,7 +140,7 @@ return [
                     efficiently as possible.',
     ],
     [
-      'q' => 'How can I contact SMEF for more information?',
+      'q' => 'How can I contact INMA for more information?',
       'a' => 'You can reach us by phone at <span dir="ltr">+968 22344000</span>, by email at
                     <span dir="ltr">info@smefoman.com</span>, or by visiting our head office in Muscat
                     during working hours.',

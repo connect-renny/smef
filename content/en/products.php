@@ -11,12 +11,12 @@ return [
 
   'hero_title'  => 'The<br />Right Financing<br />for the Right<br />Opportunity',
 
-  'intro_title' => 'Inma (SME Development Fund) Products',
+  'intro_title' => 'INMA (SME Development Fund) Products',
   'intro_text'  => [
-    'Inma (SME Development Fund) provides a comprehensive range of
+    'INMA, SME Development Fund [SMEF] provides a comprehensive range of
             financing solutions to support entrepreneurs, businesses, and
             individuals at every stage of their journey.',
-    'From business startup, expansion, and diversification to personal
+    'For business expansion, growth, diversification to personal
             financing needs, our flexible facilities are designed to help turn
             ambitions into lasting success.',
   ],
@@ -258,10 +258,10 @@ return [
         'modal_title'  => 'Masar<br />Auto<br />Finance',
         'modal_logo'   => 'retail/masar-logo-color.png',
         'title'        => 'Auto<br />Finance',
-        'text'         => 'Financing your new &amp; used vehicles, providing flexible
-                financing for personal, commercial fleets, and electric vehicles
-                (EVs) for Companies and Individuals with easy installment
-                options.',
+        'text'         => 'Financing your new &amp; used [pre-owned] vehicles, providing
+                flexible financing for personal, commercial fleets, and electric
+                vehicles [EVs] for companies and Individuals with easy
+                installment options.',
         'full'         => 'Whether purchasing a new or pre-owned vehicle, try our Auto
                   Finance facility. This facility offers affordable financing
                   with convenient repayment options tailored to your monthly
@@ -287,8 +287,8 @@ return [
         'modal_title'  => 'Mazaya<br />Consumer<br />Loans',
         'modal_logo'   => 'retail/mazaya-logo-color.png',
         'title'        => 'Consumer<br />Loans',
-        'text'         => 'Providing consumer &amp; lifestyle financing which includes
-                electronic items, furniture etc. or any items to enhance your
+        'text'         => 'Providing endless options for lifestyle financing which
+                includes electronic items, furniture or any items to enhance your
                 lifestyle with easy installment options.',
         'full'         => 'Our Consumer Loan facility provides flexible financing options
                   for a wide range of personal and lifestyle needs. Whether
@@ -310,7 +310,7 @@ return [
     [
       'title' => 'Eligibility Criteria',
       'lead'  => [
-        'Applicants seeking to avail SMEF services and programs must meet
+        'Applicants seeking to avail INMA services and programs must meet
                 the basic eligibility requirements set by the Fund. These
                 requirements may vary depending on the type of support,
                 financing facility, or development program being applied for.',
@@ -331,14 +331,14 @@ return [
       ],
       'tail' => [
         'Additional conditions and supporting documents may be required
-                depending on the nature of the application and the specific SMEF
+                depending on the nature of the application and the specific INMA
                 initiative or financing product.',
       ],
     ],
     [
       'title' => 'Application Process Overview',
       'lead'  => [
-        'SMEF aims to make the application process clear, accessible, and
+        'INMA aims to make the application process clear, accessible, and
                 efficient for entrepreneurs and SME owners seeking support
                 through its programs and services.',
         'The general application process includes:',

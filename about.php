@@ -44,9 +44,11 @@ include __DIR__ . "/includes/header.php";
           <h2 class="about-intro__title" data-aos="fade-up">
             <?= $c['intro_title'] ?>
           </h2>
-          <p class="about-intro__text" data-aos="fade-up" data-aos-delay="150">
-            <?= $c['intro_text'] ?>
+          <?php foreach ($c['intro_text'] as $paragraph): ?>
+          <p class="about-intro__text" data-aos="fade-up">
+            <?= $paragraph ?>
           </p>
+          <?php endforeach; ?>
         </div>
       </section>
       <!-- /about-intro -->
