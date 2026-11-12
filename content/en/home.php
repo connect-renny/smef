@@ -5,16 +5,22 @@
 return [
   'page_title'    => 'SME Development Fund',
 
-  'hero_title'    => 'Supporting Omani Entrepreneurs, Building Sustainable Businesses',
-  'hero_subtitle' => 'Empowering ideas through funding, development, and guidance',
-  'hero_cta'      => 'Learn More',
+  // Line breaks follow the design; the hero script keeps them when it splits
+  // the heading into words.
+  'hero_title'    => 'Empowering ideas<br /> through funding,<br /> development,<br /> and guidance',
 
-  'intro_title'   => 'Welcome to SME Development Fund',
-  'intro_text'    => 'The <strong>SME Development Fund (SMEF)</strong> supports the growth
-            of small and medium enterprises across the Sultanate of Oman.
-            Through structured financing, development programs, and advisory
-            support, SMEF works closely with entrepreneurs to build sustainable
-            and successful businesses.',
+  'intro_title'   => 'Welcome to INMA [SME Development Fund]',
+  // One entry per paragraph.
+  'intro_text'    => [
+    '<strong>INMA [SME Development Fund]</strong> supports the growth of small
+            and medium enterprises across the Sultanate of Oman. Through
+            structured financing, development programs, and advisory support,
+            INMA works closely with entrepreneurs to build sustainable and
+            successful businesses.',
+    'During the last decade, INMA has supported more than 1000 of businesses,
+            for their expansion, growth and diversification and for long time
+            sustainability.',
+  ],
 
   // Two alternating feature rows; the second is the reversed layout.
   'featured' => [
@@ -45,28 +51,38 @@ return [
     ],
   ],
 
-  'success_alt'    => 'Business owner using a tablet in his bakery',
+  'success_alt'    => 'An INMA-supported business owner with a worker on his factory floor',
   'success_label'  => '[ Featured Success Story ]',
-  'success_quote'  => '&ldquo;Inma has made my business idea into a reality in just 6
-              month!&rdquo;',
-  'success_author' => 'Mr. Name of Client Here<br />
-              Business Owner - ArtyBakes Cake Shop',
-  'success_cta'    => 'Learn All Testimonials',
+  // The opening quote mark hangs in the margin (see .success__quote).
+  'success_quote'  => '<span class="success__mark">&ldquo;</span>From Business<br />
+              Ambitions to<br /> Success Stories<br /> with INMA&rdquo;',
 
   'news_title'    => 'Latest News &amp; Updates',
-  'news_subtitle' => 'Stay informed with SMEF&rsquo;s latest initiatives, programs, and
+  'news_subtitle' => 'Stay informed with INMA&rsquo;s latest initiatives, programs, and
               activities.',
-  // Placeholder cards — same copy on each, only the thumbnail differs.
-  'news_images'   => [
-    'news-thumb-01.jpg',
-    'news-thumb-02.jpg',
-    'news-thumb-03.jpg',
-    'news-thumb-04.jpg',
+
+  // Featured story: lead photo, a strip of event photos, then the story.
+  'news_image'     => 'news-featured.jpg',
+  'news_image_alt' => 'INMA team and guests on stage at the launch of Masar and Mazaya',
+  'news_gallery'   => [
+    ['image' => 'news-gallery-01.jpg', 'alt' => 'Presentation of a certificate at the launch event'],
+    ['image' => 'news-gallery-02.jpg', 'alt' => 'Guests seated at the launch event'],
+    ['image' => 'news-gallery-03.jpg', 'alt' => 'Speaker on stage announcing INMA&rsquo;s retail finance services'],
+    ['image' => 'news-gallery-04.jpg', 'alt' => 'Speaker addressing the audience in front of partner logos'],
   ],
-  'news_card_title' => 'Event Name Placed Here',
-  'news_card_text'  => 'This is sample text only using the same font style and
-                      type size.',
-  'news_card_alt'   => 'News event',
+  'news_story_title' => 'INMA [SME Development Fund] launches<br class="d-none d-lg-inline" />
+              auto, consumer finance services',
+  'news_story_text'  => [
+    'The launch was held under the patronage of H E Sultan bin Salim al Habsi,
+            Minister of Finance, at the Tivoli Hotel in Muscat. The event was
+            attended by Haitham al Salmi, chairman of INMA, board members, heads
+            of leading banks in Oman and other dignitaries.',
+    'The move extends INMA&rsquo;s experience in financing Oman&rsquo;s
+            entrepreneurial and small and medium-sized enterprise (SME) ecosystem
+            into the retail finance segment. It also responds to changing customer
+            expectations and growing demand for convenient, simple and fully
+            digital financial services.',
+  ],
 
   'faq_title'    => 'Frequently Asked Questions',
   'faq_subtitle' => 'Find answers to commonly asked questions about SME Development

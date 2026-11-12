@@ -10,12 +10,18 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ HERO ═════════════════════════════════════ -->
       <section class="hero">
         <div class="hero__bg">
-          <img src="<?= asset('assets/images/hero-slider-01.jpg') ?>" alt="" />
-        </div>
-
-        <!-- Growth arrows — animated in after the preloader (see main.js) -->
-        <div class="hero__arrows" aria-hidden="true">
-          <img src="<?= asset('assets/images/red line.svg') ?>" alt="" />
+          <!-- Looping film; the poster (its first frame) covers the frame until
+               playback starts. -->
+          <video
+            src="<?= asset('assets/videos/hero-home.mp4') ?>"
+            poster="<?= asset('assets/images/hero-home-poster.jpg') ?>"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
         </div>
 
         <div class="hero__inner">
@@ -24,15 +30,6 @@ include __DIR__ . "/includes/header.php";
             <h1 class="hero__title">
               <?= $c['hero_title'] ?>
             </h1>
-            <p class="hero__subtitle">
-              <?= $c['hero_subtitle'] ?>
-            </p>
-            <a href="<?= url('about.php') ?>" class="btn-hero">
-              <span class="btn-hero__label"><?= $c['hero_cta'] ?></span>
-              <span class="btn-hero__icon">
-                <i class="bi bi-chevron-right"></i>
-              </span>
-            </a>
           </div>
         </div>
       </section>
@@ -44,9 +41,11 @@ include __DIR__ . "/includes/header.php";
           <h2 class="intro__title" data-aos="fade-up">
             <?= $c['intro_title'] ?>
           </h2>
+          <?php foreach ($c['intro_text'] as $paragraph): ?>
           <p class="intro__text" data-aos="fade-up" data-aos-delay="150">
-            <?= $c['intro_text'] ?>
+            <?= $paragraph ?>
           </p>
+          <?php endforeach; ?>
         </div>
       </section>
       <!-- /intro -->
@@ -100,22 +99,13 @@ include __DIR__ . "/includes/header.php";
             alt="<?= $c['success_alt'] ?>"
           />
         </div>
-        <div class="container">
+        <div class="success__inner">
           <div class="success__panel" aria-hidden="true"></div>
           <div class="success__content" data-aos="fade-up">
             <span class="success__label"><?= $c['success_label'] ?></span>
             <blockquote class="success__quote">
               <?= $c['success_quote'] ?>
             </blockquote>
-            <p class="success__author">
-              <?= $c['success_author'] ?>
-            </p>
-            <a href="<?= url('testimonials.php') ?>" class="btn-outline btn-outline--light">
-              <span class="btn-outline__label"><?= $c['success_cta'] ?></span>
-              <span class="btn-outline__icon">
-                <i class="bi bi-chevron-right"></i>
-              </span>
-            </a>
           </div>
         </div>
       </section>
@@ -130,32 +120,37 @@ include __DIR__ . "/includes/header.php";
               <?= $c['news_subtitle'] ?>
             </p>
           </div>
+        </div>
 
-          <div class="swiper news-swiper" data-aos="fade-up">
-            <div class="swiper-wrapper">
-              <?php foreach ($c['news_images'] as $image): ?>
-              <div class="swiper-slide">
-                <article class="news-card">
-                  <div class="news-card__body">
-                    <h3 class="news-card__title"><?= $c['news_card_title'] ?></h3>
-                    <p class="news-card__text">
-                      <?= $c['news_card_text'] ?>
-                    </p>
-                  </div>
-                  <div class="news-card__media">
-                    <img
-                      src="<?= asset('assets/images/' . $image) ?>"
-                      alt="<?= $c['news_card_alt'] ?>"
-                    />
-                  </div>
-                  <a href="#" class="news-card__cta">
-                    <span class="news-card__cta-label"><?= t('common.learn_more') ?></span>
-                    <span class="news-card__cta-icon">
-                      <i class="bi bi-chevron-right"></i>
-                    </span>
-                  </a>
-                </article>
-              </div>
+        <!-- Lead photo of the featured story, full width -->
+        <div class="news__feature">
+          <img
+            src="<?= asset('assets/images/' . $c['news_image']) ?>"
+            alt="<?= $c['news_image_alt'] ?>"
+          />
+        </div>
+
+        <!-- Strip of event photos -->
+        <ul class="news__gallery">
+          <?php foreach ($c['news_gallery'] as $photo): ?>
+          <li class="news__gallery-item">
+            <img
+              src="<?= asset('assets/images/' . $photo['image']) ?>"
+              alt="<?= $photo['alt'] ?>"
+              loading="lazy"
+            />
+          </li>
+          <?php endforeach; ?>
+        </ul>
+
+        <!-- Featured story on a green band -->
+        <div class="news__story">
+          <div class="container">
+            <div class="news__story-inner" data-aos="fade-up">
+              <h3 class="news__story-title"><?= $c['news_story_title'] ?></h3>
+              <span class="news__story-rule" aria-hidden="true"></span>
+              <?php foreach ($c['news_story_text'] as $paragraph): ?>
+              <p class="news__story-text"><?= $paragraph ?></p>
               <?php endforeach; ?>
             </div>
           </div>

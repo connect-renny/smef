@@ -268,33 +268,6 @@ if (returnTopButton) {
   });
 }
 
-// Latest News & Updates slider
-const newsSwiper = new Swiper(".news-swiper", {
-  slidesPerView: 1.15,
-  spaceBetween: 20,
-  grabCursor: true,
-  speed: 700,
-  loop: true,
-  autoplay: {
-    delay: 4000,
-    disableOnInteraction: false,
-  },
-  breakpoints: {
-    576: {
-      slidesPerView: 2,
-      spaceBetween: 24,
-    },
-    992: {
-      slidesPerView: 3,
-      spaceBetween: 32,
-    },
-    1300: {
-      slidesPerView: 4,
-      spaceBetween: 40,
-    },
-  },
-});
-
 // Non-funded facility types slider (products page)
 if (document.querySelector(".guarantees-swiper")) {
   new Swiper(".guarantees-swiper", {
@@ -309,57 +282,6 @@ if (document.querySelector(".guarantees-swiper")) {
     },
   });
 }
-
-// ─── Hero growth arrows ──────────────────────────────────────────────────────
-// Three red arrows (red line.svg) sweep into the hero once the preloader has
-// finished, then rest in place.
-(function () {
-  var arrows = document.querySelector(".hero__arrows");
-  if (!arrows) return;
-
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var started = false;
-
-  function startArrows() {
-    if (started) return;
-    started = true;
-
-    if (reduceMotion.matches) {
-      arrows.style.opacity = 1; // static, no motion
-      return;
-    }
-
-    if (window.gsap) {
-      // Entrance — wipe along the arrows' direction while drifting up and
-      // inward from the leading edge, then settle (no loop)
-      gsap.fromTo(
-        arrows,
-        {
-          opacity: 0,
-          x: IS_RTL ? 70 : -70,
-          y: 70,
-          clipPath: wipeFrom("100%"),
-        },
-        {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          clipPath: wipeFrom("-2%"),
-          duration: 1.8,
-          ease: "power3.out",
-        },
-      );
-    } else {
-      arrows.classList.add("is-visible"); // CSS fade-in fallback
-    }
-  }
-
-  if (document.querySelector(".loader-overlay")) {
-    document.addEventListener("preloader:done", startArrows, { once: true });
-  } else {
-    startArrows();
-  }
-})();
 
 // ─── Success story background parallax ──────────────────────────────────────
 // The photo drifts slower than the page scroll for a light sense of depth.
@@ -403,19 +325,29 @@ if (document.querySelector(".guarantees-swiper")) {
   // Runs while the preloader still covers the page, so the hide is unseen.
   if (willAnimate) title.style.visibility = "hidden";
 
-  // Wrap each word in an inline-block span; keep real spaces so it wraps
-  // exactly like the original heading.
+  // Wrap each word in an inline-block span; keep real spaces and any <br>
+  // line breaks so it wraps exactly like the original heading.
   function splitWords(el) {
-    var words = el.textContent.trim().split(/\s+/);
+    var nodes = Array.prototype.slice.call(el.childNodes);
     el.textContent = "";
     var spans = [];
-    words.forEach(function (word, i) {
-      var span = document.createElement("span");
-      span.className = "flip-word";
-      span.textContent = word;
-      el.appendChild(span);
-      spans.push(span);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+    nodes.forEach(function (node) {
+      if (node.nodeName === "BR") {
+        el.appendChild(node);
+        return;
+      }
+      if (node.nodeType !== 3) return;
+      var words = node.textContent.trim().split(/\s+/).filter(Boolean);
+      words.forEach(function (word) {
+        if (spans.length && el.lastChild && el.lastChild.nodeName !== "BR") {
+          el.appendChild(document.createTextNode(" "));
+        }
+        var span = document.createElement("span");
+        span.className = "flip-word";
+        span.textContent = word;
+        el.appendChild(span);
+        spans.push(span);
+      });
     });
     return spans;
   }

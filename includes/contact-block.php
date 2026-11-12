@@ -26,7 +26,7 @@
               </address>
 
               <?php foreach (tv('address.branches') as $branch): ?>
-              <address class="contact-design__address">
+              <address class="contact-design__address contact-design__address--branch">
                 <strong><?= $branch['name'] ?></strong>
                 <?= $branch['person'] ?><br />
                 <?= $branch['numbers'] ?>

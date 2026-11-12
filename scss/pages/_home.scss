@@ -5,18 +5,20 @@
   position: relative;
   isolation: isolate; // contain the panel's multiply blend
   display: flex;
-  align-items: center;
-  min-height: 376px;
-  height: clamp(376px, 42vw, 550px);
+  align-items: stretch;
+  // Matches the 1920 × 670 film so it is barely cropped on wide screens.
+  height: clamp(376px, 34.9vw, 680px);
   overflow: hidden;
 
-  // Full-bleed background — grayscale by default, full colour on hover
+  // Full-bleed background film — grayscale by default, full colour on hover
   &__bg {
     position: absolute;
     inset: 0;
     z-index: 0;
 
-    img {
+    img,
+    video {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -26,65 +28,28 @@
     }
   }
 
-  &:hover &__bg img {
+  &:hover &__bg img,
+  &:hover &__bg video {
     filter: grayscale(0%);
   }
 
-  // Growth arrows rising over the photo — revealed after the preloader,
-  // then looping a gentle climb (animated in main.js). Sits above the green
-  // panel but below the copy.
-  &__arrows {
-    position: absolute;
-    inset-inline-start: 26%;
-    bottom: -6%;
-    z-index: 2;
-    width: clamp(320px, 41vw, 800px);
-    opacity: 0; // shown by the entrance animation
-    pointer-events: none;
-    will-change: transform;
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    // No-GSAP fallback — simple fade-in + CSS float loop
-    &.is-visible {
-      opacity: 1;
-      // animation: hero-arrows-float 6s ease-in-out infinite;
-    }
-  }
-
-  // Static container so the panel blends with the background, not against the
-  // container's own stacking context.
-  .container {
-    position: static;
-  }
-
+  // Green column flush with the page's leading edge, about a third of the
+  // width (design), with the heading centred vertically inside it.
   &__inner {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: 100%;
-    width: 100%;
-    max-width: 680px;
-    padding: 6rem 4rem;
-    // Align the content column with a centered 1600px container's left edge.
-    // Clamped to 0 so it can never slide off-screen below 1600px.
-    inset-inline-start: max(0px, calc((100vw - 1600px) / 2));
+    width: 34%;
+    padding-block: 3rem;
+    padding-inline: clamp(1.25rem, 5.6vw, 7rem) clamp(1.25rem, 3vw, 4rem);
   }
 
-  // Green band: section-height overlay that multiplies over the photo so the
-  // grayscale harbour shows through. Kept separate from the text so only the
-  // image is tinted.
+  // Green band: multiplies over the photo so the grayscale image shows
+  // through. Kept separate from the text so only the image is tinted.
   &__panel {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    inset-inline-start: 0;
-    width: 100%;
+    inset: 0;
     z-index: 3;
     background-color: var(--color-green);
     mix-blend-mode: multiply;
@@ -97,9 +62,9 @@
 
   &__title {
     color: var(--white);
-    font-size: clamp(1.75rem, 2.8vw, 3rem); // 28 → 48px
-    line-height: 1.18;
-    margin: 0 0 20px;
+    font-size: clamp(1.75rem, 2.95vw, 3.5rem); // 28 → 56px
+    line-height: 1.05;
+    margin: 0;
     perspective: 800px; // depth for the per-word flip (see main.js)
 
     // One wrapper per word — flips + fades in after the preloader
@@ -110,115 +75,29 @@
       will-change: transform, opacity;
     }
   }
-
-  &__subtitle {
-    color: var(--white);
-    font-size: var(--fs-md); // 18px
-    line-height: 1.5;
-    margin: 0 0 28px;
-    max-width: calc(30ch * var(--measure-scale));
-  }
-}
-
-// Fallback float loop for the growth arrows (GSAP path animates via JS)
-@keyframes hero-arrows-float {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(12px, -10px);
-  }
-}
-
-// ─── Hero "Learn More" button ───────────────────────────────────────────────
-.btn-hero {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  padding-block: 10px;
-  padding-inline: 18px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 3px;
-  color: var(--white);
-  @include transEase(all, ease);
-
-  &__label {
-    font-weight: var(--fw-medium);
-    font-size: var(--fs-base);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  &__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 1.5px solid var(--white);
-    font-size: 13px;
-    flex-shrink: 0;
-  }
-
-  &:hover {
-    background-color: var(--white);
-    color: var(--color-green);
-
-    .btn-hero__icon {
-      border-color: var(--color-green);
-    }
-  }
 }
 
 // ─── Hero responsive ────────────────────────────────────────────────────────
-// Laptops — trim the generous padding so the copy sits closer to the edge
-@media (max-width: 1199px) {
-  .hero__inner {
-    padding: 4.5rem 3rem;
-  }
-}
-
 @media (max-width: 991px) {
   .hero {
+    height: auto;
     min-height: 420px;
   }
 
   .hero__inner {
-    padding: 4rem 2.5rem;
+    width: 50%;
   }
 }
 
-// Tablets & down — green tint covers the whole banner, arrows hidden
+// Phones — green tint covers the whole banner
 @media (max-width: 767px) {
-  .hero {
-    min-height: 440px;
-  }
-
-  .hero__inner {
-    max-width: none; // panel fills the full width
-    padding: 3rem 1.75rem;
-  }
-
-  // Hide the growth arrows so the copy stays clean (their JS loop also
-  // stops at this width)
-  .hero__arrows {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
   .hero {
     min-height: 400px;
   }
 
   .hero__inner {
-    padding: 2.5rem 1.25rem;
-  }
-
-  .hero__subtitle {
-    max-width: none;
+    width: 100%;
+    padding: 3rem 1.75rem;
   }
 }
 
@@ -248,6 +127,11 @@
     strong {
       color: #3f3f3f;
       font-weight: var(--fw-bold);
+    }
+
+    // A blank line between paragraphs (design).
+    & + & {
+      margin-top: 1.7em;
     }
   }
 }
@@ -385,19 +269,11 @@
   position: relative;
   isolation: isolate; // contain the panel's multiply blend
   display: flex;
-  align-items: center;
-  height: clamp(480px, 33.854vw, 650px);
+  align-items: stretch;
+  height: clamp(420px, 35vw, 680px);
   overflow: hidden;
 
-  // Reference-aligned overlay geometry for the 1920x650 source comp.
-  --panel-x: clamp(0px, 4.427vw, 85px);
-  --panel-w: clamp(360px, 31.25vw, 600px);
-  --panel-pad-x: clamp(28px, 2.917vw, 56px);
-  --container-edge: max(0px, calc((100vw - 1600px) / 2));
-  --container-pad-x: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
-
-  // Full-bleed background photo — the container carries the parallax drift
-  // (see main.js) so both layers below move together.
+  // Full-bleed background photo — carries the parallax drift (see main.js).
   &__bg {
     position: absolute;
     inset: 0;
@@ -421,18 +297,22 @@
     filter: grayscale(0%);
   }
 
-  .container {
-    position: static;
+  // Red column flush with the page's leading edge, like the hero's green one
+  // but narrower (design: about a quarter of the width).
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 26.5%;
+    min-width: 340px;
+    padding-block: 3rem;
+    padding-inline: clamp(2.5rem, 7.3vw, 9rem) clamp(1.25rem, 2.5vw, 3rem);
   }
 
-  // Red band: section-height overlay positioned from the viewport edge.
-  // ends just past the copy — so it always contains the text at any width.
   &__panel {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    inset-inline-start: var(--panel-x);
-    width: var(--panel-w);
+    inset: 0;
     z-index: 1;
     background-color: var(--color-red);
     mix-blend-mode: multiply;
@@ -441,55 +321,60 @@
   &__content {
     position: relative;
     z-index: 2;
-    max-width: min(520px, calc(var(--panel-w) - 80px));
-    margin-inline-start: calc(
-      var(--panel-x) +
-        var(--panel-pad-x) - var(--container-edge) - var(--container-pad-x)
-    );
     color: var(--white);
   }
 
   &__label {
     display: block;
     font-weight: var(--fw-bold);
-    font-size: var(--fs-sm);
-    letter-spacing: calc(0.12em * var(--tracking-scale));
+    font-size: clamp(0.8125rem, 0.9vw, 1.0625rem); // 13 → 17px
+    letter-spacing: calc(0.04em * var(--tracking-scale));
     text-transform: uppercase;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
   }
 
   &__quote {
+    position: relative;
     font-family: var(--heading-font);
     font-weight: var(--fw-medium);
-    font-size: clamp(1.375rem, 3vw, 2.75rem); // 22 → 44px, scales with panel
-    line-height: 1.14;
-    margin: 0 0 22px;
+    font-size: clamp(1.5rem, 2.55vw, 3rem); // 24 → 48px
+    line-height: 1.03;
+    margin: 0;
   }
 
-  &__author {
-    font-size: var(--fs-lg); // 20px
-    line-height: 1.4;
-    margin: 0 0 18px;
+  // Opening quote mark hangs just outside the text block (design).
+  &__mark {
+    position: absolute;
+    inset-inline-end: 100%;
+    padding-inline-end: 0.12em;
   }
 }
 
+// Arabic Kufi has tall ascenders and descenders — the tight Latin leading
+// makes its lines collide.
+[dir="rtl"] .success__quote {
+  line-height: 1.45;
+}
+
 // ─── Success responsive ──────────────────────────────────────────────────────
-// True mobile — the split gets too cramped, so the red covers the whole banner
-@media (max-width: 575px) {
+@media (max-width: 991px) {
   .success {
-    height: 480px;
-    --panel-x: 0px;
-    --panel-w: 100%;
-    --panel-pad-x: 24px;
-    --container-edge: 0px;
+    height: auto;
+    min-height: 420px;
   }
 
-  .success__panel {
-    width: 100vw;
+  .success__inner {
+    width: 50%;
   }
+}
 
-  .success__content {
-    max-width: calc(100vw - 48px);
+// Phones — the red covers the whole banner
+@media (max-width: 575px) {
+  .success__inner {
+    width: 100%;
+    min-width: 0;
+    padding-block: 3rem;
+    padding-inline: 2.75rem 1.75rem;
   }
 }
 
@@ -497,18 +382,18 @@
 // LATEST NEWS & UPDATES
 // ═══════════════════════════════════════════════════════════════════════════
 .news {
-  padding: clamp(48px, 6vw, 80px) 0;
+  padding-top: clamp(48px, 5vw, 72px);
 
   &__head {
     text-align: center;
-    margin-bottom: clamp(32px, 3.5vw, 48px);
+    margin-bottom: clamp(24px, 2.5vw, 36px);
   }
 
   &__title {
     color: var(--color-red);
     font-size: clamp(1.75rem, 3vw, 2.875rem); // 28 → 46px
     line-height: 1.15;
-    margin: 0 0 12px;
+    margin: 0 0 8px;
   }
 
   &__subtitle {
@@ -518,130 +403,99 @@
     margin: 0;
   }
 
-  .swiper-wrapper {
-    // equal-height cards
-    align-items: stretch;
+  // ── Lead photo ─────────────────────────────────────────────────────────
+  &__feature img {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 34.4vw, 700px); // 1920 × 659 source
+    object-fit: cover;
   }
 
-  .swiper-slide {
-    height: auto;
-  }
-}
-
-// ─── News card ────────────────────────────────────────────────────────────────
-.news-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-
-  // Sweep a red shutter across the image on hover — enters from the left
-  // edge and grows out to the right.
-  // &:hover &__media::after {
-  //   transform: scaleX(1);
-  // }
-
-  // Grayscale by default, restore colour on hover
-  &:hover &__media img {
-    filter: grayscale(0%);
-  }
-
-  // Title + text block — fills red with white text on card hover
-  &__body {
-    padding: 14px 16px;
-    @include transEase(background-color, ease);
-  }
-
-  &:hover &__body {
-    background-color: var(--color-red);
-
-    .news-card__title,
-    .news-card__text {
-      color: var(--white);
-    }
-  }
-
-  &__title {
-    color: var(--color-red);
-    font-weight: var(--fw-bold);
-    font-size: var(--fs-xl); // 18px
-    line-height: 1.3;
-    margin: 0 0 8px;
-    @include transEase(color, ease);
-  }
-
-  &__text {
-    color: var(--color-text-muted);
-    font-size: var(--fs-md); // 14px
-    line-height: 1.5;
+  // ── Photo strip: four across, grayscale until hovered ───────────────────
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     margin: 0;
-    @include transEase(color, ease);
+    padding: 0;
+    list-style: none;
   }
 
-  &__media {
-    position: relative;
-    aspect-ratio: 4 / 3;
+  &__gallery-item {
     overflow: hidden;
 
     img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
       display: block;
+      width: 100%;
+      height: clamp(140px, 15.4vw, 320px);
+      object-fit: cover;
       filter: grayscale(100%);
       transition:
-        filter var(--transition-duration) ease,
-        transform var(--transition-duration) ease;
+        filter 0.4s ease,
+        transform 0.6s ease;
     }
 
-    // Red shutter — wipes in from the left edge to the right on hover
-    // &::after {
-    //   content: "";
-    //   position: absolute;
-    //   inset: 0;
-    //   background: var(--color-red);
-    //   opacity: 0.55;
-    //   transform: scaleX(0);
-    //   transform-origin: left center;
-    //   transition: transform 0.45s ease;
-    //   pointer-events: none;
-    // }
+    &:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+    }
   }
 
-  // Green CTA bar attached under the image
-  &__cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 22px;
+  // ── Story on the green band ─────────────────────────────────────────────
+  &__story {
     background-color: var(--color-green);
     color: var(--white);
-    @include transEase(background-color, ease);
-
-    &-label {
-      font-size: var(--fs-base);
-      font-weight: var(--fw-normal);
-    }
-
-    &-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1.5px solid var(--white);
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-  }
-  // Whole-card hover — zoom the image and turn the CTA red
-  &:hover &__media img {
-    transform: scale(1.1);
+    padding-block: clamp(40px, 4vw, 64px);
   }
 
-  &:hover &__cta {
-    background-color: var(--color-secondary);
+  &__story-inner {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  &__story-title {
+    color: var(--white);
+    font-size: clamp(1.5rem, 2.55vw, 3rem); // 24 → 48px
+    line-height: 1.08;
+    text-align: center;
+    margin: 0;
+  }
+
+  &__story-rule {
+    display: block;
+    width: 82px;
+    height: 7px;
+    margin: 20px auto 32px;
+    background-color: var(--white);
+  }
+
+  &__story-text {
+    font-size: clamp(1rem, 1.25vw, 1.5rem); // 16 → 24px
+    line-height: 1.45;
+    text-align: justify;
+    margin: 0;
+
+    & + & {
+      margin-top: 1.45em;
+    }
+  }
+}
+
+// Arabic Kufi needs looser leading than the Latin heading font.
+[dir="rtl"] .news__story-title {
+  line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+  .news__gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .news__gallery-item img {
+    height: 36vw;
+  }
+
+  .news__story-text {
+    text-align: start;
   }
 }
 
@@ -679,8 +533,8 @@
     --bs-accordion-border-radius: 0;
     --bs-accordion-btn-bg: transparent;
     --bs-accordion-active-bg: transparent;
-    --bs-accordion-active-color: #383838;
-    --bs-accordion-btn-color: #383838;
+    --bs-accordion-active-color: var(--color-green);
+    --bs-accordion-btn-color: var(--color-text-muted);
     --bs-accordion-btn-focus-box-shadow: none;
 
     max-width: 940px;
@@ -702,8 +556,12 @@
     // Bootstrap hard-codes `text-align: left` on .accordion-button, which the
     // RTL build flips but we don't load. `start` handles both directions.
     text-align: start;
-    color: #383838;
-    font-size: var(--fs-base); // 16px
+    color: var(--color-text-muted);
+    // The question sits in an <h3>, but reads as body copy (design): body
+    // font, body size.
+    font-family: var(--primary-font);
+    font-weight: var(--fw-normal);
+    font-size: var(--fs-lg); // 20px — same as the page's body copy
     line-height: 1.4;
     box-shadow: none;
     @include transEase(color, ease);
@@ -759,7 +617,7 @@
   &__a.accordion-body {
     padding: 4px 48px 24px;
     color: var(--color-text-muted);
-    font-size: var(--fs-base);
+    font-size: var(--fs-lg); // 20px
     line-height: 1.6;
 
     p {
@@ -769,6 +627,12 @@
 }
 
 @media (max-width: 575px) {
+  .faq__subtitle,
+  .faq__q.accordion-button,
+  .faq__a.accordion-body {
+    font-size: var(--fs-md); // 18px on phones
+  }
+
   .faq__q.accordion-button {
     padding-block: 16px;
     padding-inline: 4px 40px;
@@ -802,7 +666,7 @@
 
   &__row {
     display: grid;
-    grid-template-columns: 156px 250px minmax(560px, 975px);
+    grid-template-columns: 156px 330px minmax(560px, 975px);
     column-gap: 40px;
     align-items: start;
   }
@@ -819,25 +683,34 @@
     }
   }
 
+  // Design: one size for the whole block (the page's 20px body size), head
+  // office lines in the muted grey, branch lines a shade darker, a blank
+  // line between blocks.
   &__details {
-    color: #3a3a3a;
-    font-size: 15px;
-    line-height: 1.45;
-    padding-top: 1px;
+    color: var(--color-text-muted);
+    font-size: var(--fs-lg); // 20px
+    line-height: 1.25;
   }
 
   &__address {
-    margin: 0 0 22px;
+    margin: 0 0 1.25em;
     font-style: normal;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
 
     strong {
       display: block;
       color: var(--color-red);
-      font-size: 18px;
+      font-size: inherit;
       font-weight: var(--fw-bold);
-      line-height: 1.1;
-      margin-bottom: 7px;
+      line-height: inherit;
     }
+  }
+
+  &__address--branch {
+    color: var(--color-header-text); // #636466
   }
 
   &__map {
@@ -1022,7 +895,7 @@
 @media (max-width: 1199px) {
   .contact-design {
     &__row {
-      grid-template-columns: 140px minmax(220px, 280px) 1fr;
+      grid-template-columns: 140px minmax(260px, 320px) 1fr;
       column-gap: 36px;
     }
   }
