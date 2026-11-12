@@ -385,24 +385,6 @@ if (document.querySelector(".guarantees-swiper")) {
   }
 })();
 
-// ─── Archive event carousels (Swiper) ────────────────────────────────────────
-// No-ops on pages without .media-archive__carousel or without Swiper loaded.
-(function () {
-  if (typeof Swiper === "undefined") return;
-  document
-    .querySelectorAll(".media-archive__carousel")
-    .forEach(function (carousel) {
-      new Swiper(carousel.querySelector(".media-archive__swiper"), {
-        slidesPerView: "auto", // slide width follows each image's aspect
-        spaceBetween: 20,
-        navigation: {
-          prevEl: carousel.querySelector(".archive-nav--prev"),
-          nextEl: carousel.querySelector(".archive-nav--next"),
-        },
-      });
-    });
-})();
-
 // ─── Testimonials — profile thumbs synced to the big quote slide ──────────────
 // No-ops on pages without .testi-thumbs / .testi-main or without Swiper.
 (function () {
