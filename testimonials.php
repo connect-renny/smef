@@ -3,10 +3,34 @@ require_once __DIR__ . '/includes/lang.php';
 $c = content('testimonials');
 $pageTitle = $c['page_title'];
 $activePage = 'testimonials';
+
+// The client asked for a "Page under construction" screen until the real
+// stories are ready. Set this to false to bring back the full page below.
+$underConstruction = true;
 include __DIR__ . "/includes/head.php";
 include __DIR__ . "/includes/header.php";
 ?>
     <main>
+<?php if ($underConstruction): ?>
+      <!-- ═══════════════════════════ UNDER CONSTRUCTION ═══════════════════════ -->
+      <section class="testi-soon">
+        <div class="container">
+          <p class="testi-soon__eyebrow" data-aos="fade-up"><?= $c['soon']['eyebrow'] ?></p>
+          <h1 class="testi-soon__title" data-aos="fade-up" data-aos-delay="100">
+            <?= $c['soon']['title'] ?>
+          </h1>
+          <p class="testi-soon__notice" data-aos="fade-up" data-aos-delay="150">
+            <?= $c['soon']['notice'] ?>
+          </p>
+          <p class="testi-soon__text" data-aos="fade-up" data-aos-delay="200">
+            <?= $c['soon']['text'] ?>
+          </p>
+        </div>
+      </section>
+      <!-- /testi-soon -->
+
+<?php include __DIR__ . "/includes/map-band.php"; ?>
+<?php else: ?>
       <!-- ═══════════════════════════ HERO ═════════════════════════════════════ -->
       <section class="testimonials-hero">
         <div class="testimonials-hero__bg">
@@ -112,12 +136,13 @@ include __DIR__ . "/includes/header.php";
           <p class="testi-cta__text" data-aos="fade-up" data-aos-delay="150">
             <?= $c['cta_text'] ?>
           </p>
-          <a href="#" class="testi-cta__btn" data-aos="fade-up" data-aos-delay="200">
+          <a href="<?= t('contact.apply_url') ?>" target="_blank" rel="noopener" class="testi-cta__btn" data-aos="fade-up" data-aos-delay="200">
             <?= $c['cta_btn'] ?>
           </a>
         </div>
       </section>
       <!-- /testi-cta -->
+<?php endif; ?>
     </main>
 
 

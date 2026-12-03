@@ -13,6 +13,12 @@
     margin-bottom: clamp(36px, 5vw, 80px);
   }
 
+  // With the brochure row hidden, pad the heading down so the hero's top
+  // spacing matches its bottom spacing
+  &__content:first-child {
+    padding-top: clamp(16px, 3vw, 56px);
+  }
+
   // Outlined "Download SMEF E-Brochure" button
   &__brochure {
     display: inline-flex;

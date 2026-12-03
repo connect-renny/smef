@@ -70,6 +70,26 @@
   }
 }
 
+// Branch name that opens the branch on Google Maps (Contact page hero and the
+// shared contact block). Keeps the heading's colour; a pin and an underline on
+// hover show that it is a link.
+.branch-map-link {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .bi {
+    margin-inline-start: 0.35em;
+    font-size: 0.8em;
+  }
+}
+
 [dir="rtl"] .contact-hero__title {
   line-height: 1.45;
 }

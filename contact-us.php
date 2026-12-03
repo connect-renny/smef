@@ -48,7 +48,7 @@ include __DIR__ . "/includes/header.php";
             <div class="contact-hero__col">
               <?php foreach (tv('address.branches') as $branch): ?>
               <address class="contact-hero__branch">
-                <strong><?= $branch['name'] ?></strong>
+                <strong><a class="branch-map-link" href="<?= $branch['map'] ?>" target="_blank" rel="noopener" title="<?= t('address.map_open') ?>"><?= $branch['name'] ?><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></a></strong>
                 <?= $branch['person'] ?><br />
                 <?= $branch['numbers'] ?>
               </address>

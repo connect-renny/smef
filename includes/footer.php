@@ -5,7 +5,7 @@
       <div class="site-footer__top">
         <div class="site-footer__inner">
           <!-- Apply badge, top corner of the red band (design) -->
-          <a href="#" class="site-footer__apply">
+          <a href="<?= t('contact.apply_url') ?>" target="_blank" rel="noopener" class="site-footer__apply">
             <img
               src="<?= asset('assets/images/apply-badge.png') ?>"
               alt="<?= t('footer.apply_alt') ?>"
@@ -35,7 +35,7 @@
               </ul>
               <ul class="site-footer__column">
                 <li><a href="<?= url('contact-us.php') ?>"><?= t('footer.contact') ?></a></li>
-                <li><a href="#"><?= t('footer.application') ?></a></li>
+                <li><a href="<?= t('contact.apply_url') ?>" target="_blank" rel="noopener"><?= t('footer.application') ?></a></li>
               </ul>
             </nav>
 

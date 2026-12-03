@@ -9,6 +9,16 @@
 return [
   'page_title'   => 'Testimonials — SME Development Fund',
 
+  // "Page under construction" holding screen, shown while
+  // $underConstruction is true in testimonials.php
+  'soon' => [
+    'eyebrow' => 'INMA Testimonials',
+    'title'   => 'Success Stories in the Making',
+    'notice'  => 'This page is currently under construction.',
+    'text'    => 'We are preparing to share inspiring stories and experiences from<br />
+                  the businesses and entrepreneurs we have supported along their journey.',
+  ],
+
   'hero_title'   => 'Real stories from entrepreneurs supported by SME Development Fund',
 
   'testi_title'  => 'SME Development Fund Services',

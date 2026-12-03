@@ -132,7 +132,7 @@ return [
     ],
     [
       'image' => 'board/areej-al-touqi.jpg',
-      'name'  => 'Areej Ahmed Said AL-Touqi',
+      'name'  => 'Areej Ahmed Said Al-Touqi',
       'role'  => 'Director',
     ],
     [

@@ -37,6 +37,8 @@ return [
     'phone'  => '+968 22344000',
     'email'  => 'info@smefoman.com',
     'hours'  => '8:00am - 4:30pm',
+    // Online facility application (external), used by every Apply button
+    'apply_url' => 'https://services.smef.online/online-application',
   ],
 
   // Held as separate lines rather than one prose block so each template can
@@ -54,14 +56,17 @@ return [
     'email_label' => 'E-mail',
     'map_label'   => 'SME Development Fund map location',
     'map_title'   => 'SME Development Fund location map',
+    'map_open'    => 'Open in Google Maps',
     'branches'    => [
       [
         'name'    => 'Sohar Branch',
+        'map'     => 'https://maps.google.com/?q=24.360649,56.721455',
         'person'  => 'Ali Al Farsi:',
         'numbers' => '9609 6175',
       ],
       [
         'name'    => 'Salalah Branch',
+        'map'     => 'https://maps.google.com/?q=17.016903,54.095879',
         'person'  => 'Manoj Nallamsetty:',
         'numbers' => '7934 5874<br />Land line: 2329 2419',
       ],

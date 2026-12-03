@@ -27,7 +27,7 @@
 
               <?php foreach (tv('address.branches') as $branch): ?>
               <address class="contact-design__address contact-design__address--branch">
-                <strong><?= $branch['name'] ?></strong>
+                <strong><a class="branch-map-link" href="<?= $branch['map'] ?>" target="_blank" rel="noopener" title="<?= t('address.map_open') ?>"><?= $branch['name'] ?><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></a></strong>
                 <?= $branch['person'] ?><br />
                 <?= $branch['numbers'] ?>
               </address>

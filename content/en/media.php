@@ -98,5 +98,8 @@ return [
   // '<year> Archives' — %s is the year, which stays a Western numeral.
   'year_heading'   => '%s Archives',
   'archives_label' => 'News archives by year',
+  // Every year links to the existing news page for now; swap in per-year
+  // archive pages once they exist.
+  'archive_url'    => 'https://www.smefoman.com/news-main.php',
   'archive_years'  => ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'],
 ];

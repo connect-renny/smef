@@ -160,7 +160,7 @@ include __DIR__ . "/includes/header.php";
           </div>
 
           <!-- Apply badge, centred under the process (design) -->
-          <a href="#" class="products-apply__cta" data-aos="fade-up">
+          <a href="<?= t('contact.apply_url') ?>" target="_blank" rel="noopener" class="products-apply__cta" data-aos="fade-up">
             <img
               src="<?= asset('assets/images/apply-badge-large.png') ?>"
               alt="<?= t('footer.apply_alt') ?>"

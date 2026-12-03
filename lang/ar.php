@@ -39,6 +39,8 @@ return [
     'phone'  => '+968 22344000',
     'email'  => 'info@smefoman.com',
     'hours'  => '8:00 ص - 4:30 م',
+    // Online facility application (external), used by every Apply button
+    'apply_url' => 'https://services.smef.online/online-application',
   ],
 
   // Held as separate lines rather than one prose block so each template can
@@ -56,14 +58,17 @@ return [
     'email_label' => 'البريد الإلكتروني',
     'map_label'   => 'موقع صندوق تنمية المؤسسات الصغيرة والمتوسطة على الخريطة',
     'map_title'   => 'خريطة موقع صندوق تنمية المؤسسات الصغيرة والمتوسطة',
+    'map_open'    => 'افتح في خرائط Google',
     'branches'    => [
       [
         'name'    => 'فرع صحار',
+        'map'     => 'https://maps.google.com/?q=24.360649,56.721455',
         'person'  => 'علي الفارسي:',
         'numbers' => '<span dir="ltr">9609 6175</span>',
       ],
       [
         'name'    => 'فرع صلالة',
+        'map'     => 'https://maps.google.com/?q=17.016903,54.095879',
         'person'  => 'مانوج نالامسيتي:',
         'numbers' => '<span dir="ltr">7934 5874</span><br />الهاتف الأرضي: <span dir="ltr">2329 2419</span>',
       ],

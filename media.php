@@ -10,12 +10,15 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ MEDIA HERO ═══════════════════════════════ -->
       <section class="media-hero">
         <div class="container">
+          <?php /* E-Brochure download hidden at the client's request until the
+                   PDF is ready; restore this block to bring it back.
           <div class="media-hero__top">
             <a href="#" class="media-hero__brochure">
               <span><?= $c['brochure'] ?></span>
               <img src="<?= asset('assets/images/pdf-icon.png') ?>" alt="PDF" />
             </a>
           </div>
+          */ ?>
 
           <div class="media-hero__content">
             <h1 class="media-hero__title" data-aos="fade-up">
@@ -96,7 +99,7 @@ include __DIR__ . "/includes/header.php";
         <div class="media-container">
           <nav class="media-archive__years" aria-label="<?= $c['archives_label'] ?>" data-aos="fade-up">
             <?php foreach ($c['archive_years'] as $year): ?>
-            <a href="#"><?= sprintf($c['year_heading'], $year) ?></a>
+            <a href="<?= $c['archive_url'] ?>" target="_blank" rel="noopener"><?= sprintf($c['year_heading'], $year) ?></a>
             <?php endforeach; ?>
           </nav>
         </div>
