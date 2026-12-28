@@ -10,7 +10,7 @@ $m = content('media');
 return [
   'page_title'   => 'أرشيف الأخبار — صندوق تنمية المؤسسات الصغيرة والمتوسطة',
 
-  'crumb_media'  => 'المركز الإعلامي',
+  'crumb_media'  => 'الصفحة الإعلامية',
   'crumb_label'  => 'مسار التنقل',
   'year_heading' => $m['year_heading'],
   'years_label'  => $m['archives_label'],
