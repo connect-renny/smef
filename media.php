@@ -99,7 +99,7 @@ include __DIR__ . "/includes/header.php";
         <div class="media-container">
           <nav class="media-archive__years" aria-label="<?= $c['archives_label'] ?>" data-aos="fade-up">
             <?php foreach ($c['archive_years'] as $year): ?>
-            <a href="<?= $c['archive_url'] ?>" target="_blank" rel="noopener"><?= sprintf($c['year_heading'], $year) ?></a>
+            <a href="<?= url('archive.php?year=' . $year) ?>"><?= sprintf($c['year_heading'], $year) ?></a>
             <?php endforeach; ?>
           </nav>
         </div>

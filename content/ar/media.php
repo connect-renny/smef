@@ -91,8 +91,6 @@ return [
   // '<year> Archives' — %s is the year, which stays a Western numeral.
   'year_heading'   => 'أرشيف %s',
   'archives_label' => 'أرشيف الأخبار حسب السنة',
-  // Every year links to the existing news page for now; swap in per-year
-  // archive pages once they exist.
-  'archive_url'    => 'https://www.smefoman.com/news-main.php',
+  // Each year opens its page in the news archive (archive.php?year=…).
   'archive_years'  => ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'],
 ];

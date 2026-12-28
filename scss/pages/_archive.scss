@@ -1,0 +1,489 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// NEWS ARCHIVE — green hero, year switcher, story cards on a grey band, and a
+// full-story view. Shares .media-container with the Media page.
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ─── Hero ────────────────────────────────────────────────────────────────────
+.archive-hero {
+  padding: clamp(32px, 3.4vw, 56px) 0 clamp(48px, 5vw, 88px);
+  background-color: var(--color-green);
+  color: var(--white);
+
+  &__title {
+    font-family: var(--heading-font);
+    font-weight: var(--fw-medium);
+    font-size: clamp(2rem, 3.6vw, 3rem); // 32 → 48px
+    line-height: 1.15;
+    margin: 0 0 clamp(16px, 1.6vw, 24px);
+
+    // A story headline is longer than "2026 Archives"
+    &--story {
+      font-size: clamp(1.75rem, 2.8vw, 2.75rem); // 28 → 44px
+      max-width: 28ch;
+      max-width: calc(28ch * var(--measure-scale));
+    }
+  }
+
+  &__text {
+    max-width: 680px;
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: 1.45;
+    opacity: 0.92;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-size: var(--fs-md);
+
+    .archive-tag {
+      background-color: var(--white);
+      color: var(--color-green);
+    }
+  }
+}
+
+[dir="rtl"] .archive-hero__title {
+  line-height: 1.45;
+}
+
+// Media › 2026 Archives
+.archive-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(24px, 3vw, 48px);
+  font-size: var(--fs-sm);
+  letter-spacing: calc(0.04em * var(--tracking-scale));
+  text-transform: uppercase;
+
+  a {
+    color: var(--white);
+    opacity: 0.8;
+    text-decoration: none;
+    @include transEase(opacity);
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  i {
+    font-size: 0.7em;
+    opacity: 0.6;
+  }
+
+  [aria-current] {
+    font-weight: var(--fw-semibold);
+  }
+}
+
+// Small year label used on cards and in the story hero
+.archive-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(12, 151, 73, 0.1);
+  color: var(--color-green);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  letter-spacing: calc(0.06em * var(--tracking-scale));
+}
+
+// ─── Year switcher ───────────────────────────────────────────────────────────
+.archive-years {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--color-border);
+
+  &__list {
+    display: flex;
+    gap: 8px;
+    padding: 14px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text);
+    font-family: var(--heading-font);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    text-decoration: none;
+    @include transEase(all);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--color-red);
+      color: var(--color-red);
+    }
+
+    // Years without stories stay reachable but recede
+    &.is-empty {
+      color: var(--color-text-muted);
+    }
+
+    &.is-active {
+      background-color: var(--color-red);
+      border-color: var(--color-red);
+      color: var(--white);
+
+      .archive-years__count {
+        background-color: var(--white);
+        color: var(--color-red);
+      }
+    }
+  }
+
+  &__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: var(--color-red);
+    color: var(--white);
+    font-family: var(--primary-font);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+  }
+}
+
+// ─── Story cards ─────────────────────────────────────────────────────────────
+.archive-list {
+  background-color: #f7f7f8;
+  padding: clamp(36px, 4vw, 72px) 0 clamp(56px, 5vw, 96px);
+
+  &__count {
+    margin: 0 0 clamp(20px, 2vw, 32px);
+    color: var(--color-text-muted);
+    font-size: var(--fs-md);
+  }
+
+  &__title {
+    color: var(--color-red);
+    font-family: var(--heading-font);
+    font-weight: var(--fw-medium);
+    font-size: clamp(1.5rem, 2vw, 2.25rem); // 24 → 36px
+    line-height: 1.2;
+    margin: 0 0 clamp(20px, 2vw, 36px);
+  }
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+}
+
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  @include transEase(box-shadow);
+
+  &:hover {
+    box-shadow: 0 18px 40px rgba(34, 28, 52, 0.12);
+  }
+
+  &__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // Grey until hovered, like the award photos on the Media page
+      filter: grayscale(100%);
+      transition:
+        filter var(--transition-duration) ease,
+        transform 0.6s ease;
+    }
+  }
+
+  &:hover &__media img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: clamp(20px, 2vw, 32px);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+  }
+
+  &__title {
+    font-family: var(--heading-font);
+    font-weight: var(--fw-medium);
+    font-size: clamp(1.25rem, 1.5vw, 1.625rem); // 20 → 26px
+    line-height: 1.25;
+    margin: 0 0 12px;
+
+    a {
+      color: var(--color-red);
+      text-decoration: none;
+
+      // Whole card is the click target
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  &__text {
+    flex: 1;
+    margin: 0 0 20px;
+    color: var(--color-text-muted);
+    font-size: var(--fs-base);
+    line-height: 1.55;
+  }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    color: var(--color-red);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-sm);
+    letter-spacing: calc(0.04em * var(--tracking-scale));
+    text-transform: uppercase;
+    text-decoration: none;
+
+    i {
+      @include transEase(transform);
+    }
+  }
+
+  &:hover &__more i {
+    transform: translateX(4px);
+  }
+}
+
+// Anchor for the stretched title link
+.archive-card {
+  position: relative;
+}
+
+[dir="rtl"] .archive-card__title {
+  line-height: 1.6;
+}
+
+// ─── Empty year ──────────────────────────────────────────────────────────────
+.archive-empty {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(40px, 5vw, 72px) 24px;
+  text-align: center;
+
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background-color: rgba(220, 20, 20, 0.08);
+    color: var(--color-red);
+    font-size: 1.75rem;
+  }
+
+  &__title {
+    color: var(--color-text);
+    font-family: var(--heading-font);
+    font-weight: var(--fw-medium);
+    font-size: clamp(1.375rem, 1.8vw, 1.875rem);
+    line-height: 1.25;
+    margin: 0 0 12px;
+  }
+
+  &__text {
+    margin: 0 0 28px;
+    color: var(--color-text-muted);
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  &__btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: var(--color-red);
+    color: var(--white);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+    @include transEase(background-color);
+
+    &:hover,
+    &:focus-visible {
+      background-color: #b51010;
+      color: var(--white);
+    }
+  }
+}
+
+// ─── Full story ──────────────────────────────────────────────────────────────
+.archive-story {
+  padding: clamp(32px, 3.4vw, 64px) 0 clamp(48px, 5vw, 88px);
+
+  &__lead {
+    margin: 0 0 12px;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 clamp(32px, 3.4vw, 56px);
+    padding: 0;
+    list-style: none;
+
+    // A single extra photo sits at a sensible size rather than a thin strip
+    &--1 {
+      grid-template-columns: minmax(0, 340px);
+    }
+
+    li {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      @include transEase(filter, ease);
+    }
+
+    li:hover img {
+      filter: grayscale(0%);
+    }
+  }
+
+  &__body {
+    max-width: 820px;
+
+    p {
+      color: var(--color-text-muted);
+      font-size: var(--fs-lg);
+      line-height: 1.6;
+      margin: 0 0 1.3em;
+    }
+
+    // Larger opening paragraph
+    p:first-child {
+      color: var(--color-text);
+      font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+      line-height: 1.5;
+    }
+  }
+}
+
+.archive-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(16px, 2vw, 32px);
+  padding: 12px 22px;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  @include transEase(all);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-red);
+    color: var(--white);
+  }
+}
+
+// ─── Responsive ──────────────────────────────────────────────────────────────
+@media (max-width: 991px) {
+  .archive-story__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .archive-hero__text,
+  .archive-story__body p {
+    font-size: var(--fs-md);
+  }
+
+  .archive-story__lead {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+// ─── RTL ─────────────────────────────────────────────────────────────────────
+// The arrows point along the reading direction. (Chevrons are already flipped
+// in theme/_rtl.scss; these plain arrows are not, and the card arrow's hover
+// nudge has to keep the flip.)
+[dir="rtl"] {
+  .archive-back .bi-arrow-left,
+  .archive-card__more .bi-arrow-right {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+
+  .archive-card:hover .archive-card__more .bi-arrow-right {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
