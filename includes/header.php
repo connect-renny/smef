@@ -50,6 +50,7 @@
               </span>
 
               <!-- Language switch — same page, other language -->
+              <?php /* Arabic switch hidden for now
               <a
                 href="<?= alternateUrl($lang === 'ar' ? 'en' : 'ar') ?>"
                 class="contact-item contact-item--lang"
@@ -61,6 +62,7 @@
                 </span>
                 <span class="contact-item__text"><?= t('lang.switch_label') ?></span>
               </a>
+              */ ?>
 
               <div class="header__utils">
                 <!-- Social -->
@@ -184,6 +186,7 @@
       <!-- Language switch — kept at the top of the drawer and styled as a
            button, so it reads as a control rather than another contact line
            and is reachable without scrolling the menu. -->
+      <?php /* Arabic switch hidden for now
       <a
         href="<?= alternateUrl($lang === 'ar' ? 'en' : 'ar') ?>"
         class="mobile-drawer__lang"
@@ -193,6 +196,7 @@
         <i class="bi bi-globe2" aria-hidden="true"></i>
         <span><?= t('lang.switch_label') ?></span>
       </a>
+      */ ?>
 
       <ul class="mobile-drawer__list">
         <li class="mobile-drawer__item<?= ($activePage === 'home') ? ' active' : '' ?>">
