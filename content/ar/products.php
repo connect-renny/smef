@@ -1,7 +1,7 @@
 <?php
 // Products page copy — Arabic.
-// Keys mirror content/en/products.php exactly.
-// Client-supplied text (INMA-Website-Arabic.docx, December 2026).
+// Only text from the client's INMA-Website-Arabic.docx goes in this file. Leave
+// anything the document does not cover out: content() shows the English instead.
 
 return [
   'page_title'  => 'منتجات إنماء — صندوق تنمية المؤسسات الصغيرة والمتوسطة',
@@ -24,7 +24,6 @@ return [
         'id'           => 'lease-finance',
         'modifiers'    => 'products-stage--reverse products-stage--featured',
         'image'        => 'product-lease-finance.jpg',
-        'alt'          => 'مستشارو الصندوق يتابعون تسليم معدات إلى أحد المقاهي',
         'modal_img'    => 'modal-lease-finance.jpg',
         'modal_accent' => 'red',
         'title'        => 'التمويل<br /> التأجيري',
@@ -42,7 +41,6 @@ return [
         'id'           => 'sale-lease-back',
         'modifiers'    => 'products-stage--green',
         'image'        => 'product-sale-lease.jpg',
-        'alt'          => 'مهندسون يفحصون آلات المصنع في أرضية الإنتاج',
         'modal_img'    => 'modal-sale-lease.jpg',
         'modal_accent' => 'green',
         'title'        => 'البيع<br /> وإعادة التأجير',
@@ -61,7 +59,6 @@ return [
         'id'           => 'working-capital',
         'modifiers'    => 'products-stage--reverse',
         'image'        => 'product-working-capital.jpg',
-        'alt'          => 'صاحبة متجر تدير فواتيرها وتدفقاتها النقدية',
         'modal_img'    => 'modal-working-capital.jpg',
         'modal_accent' => 'gray',
         'modal_title'  => 'تسهيلات<br /> رأس المال<br /> العامل',
@@ -81,7 +78,6 @@ return [
         'id'           => 'bill-discounting',
         'modifiers'    => 'products-stage--featured',
         'image'        => 'product-bill-discounting.jpg',
-        'alt'          => 'موظف مصرفي يساعد أحد العملاء في تمويل الفواتير',
         'modal_img'    => 'modal-bill-discounting.jpg',
         'modal_accent' => 'red',
         'title'        => 'خصم<br /> الفواتير',
@@ -99,7 +95,6 @@ return [
         'id'           => 'murabaha',
         'modifiers'    => 'products-stage--reverse products-stage--green',
         'image'        => 'product-murabaha.jpg',
-        'alt'          => 'صاحب مؤسسة يصافح مستشارًا بعد توقيع الاتفاقية',
         'modal_img'    => 'modal-islamic-finance.jpg',
         'modal_accent' => 'green',
         'modal_title'  => 'تمويل<br /> المرابحة –<br /> التمويل<br /> الإسلامي',
@@ -120,7 +115,6 @@ return [
         'id'        => 'non-funded',
         'modifiers' => 'products-stage--plain',
         'image'     => 'product-non-funded.jpg',
-        'alt'       => 'مشغّل أسطول يناقش الخدمات اللوجستية بجوار مركبات التوصيل',
         'title'     => 'التسهيلات<br /> غير النقدية',
         'text'      => 'ادعموا معاملاتكم التجارية والتزاماتكم التعاقدية من خلال مختلف الضمانات
           والتسهيلات المصرفية غير النقدية.',
@@ -133,7 +127,6 @@ return [
     'cards' => [
       [
         'image'        => 'product-sm-bank-gurantee.jpg',
-        'alt'          => 'مهندس موقع يوجّه مشغّل مدحلة الطرق',
         'modal_img'    => 'modal-bank-guarantee.jpg',
         'modal_accent' => 'red',
         'title'        => 'الضمان<br /> المصرفي',
@@ -147,7 +140,6 @@ return [
       ],
       [
         'image'        => 'product-sm-letter-credit.jpg',
-        'alt'          => 'تجّار يتصافحون في ميناء وخلفهم سفينة شحن',
         'modal_img'    => 'modal-letter-credit.jpg',
         'modal_accent' => 'green',
         'modal_title'  => 'تسهيلات<br /> الاعتمادات<br /> المستندية',
@@ -163,7 +155,6 @@ return [
       ],
       [
         'image'        => 'product-sm-tender-bonds.jpg',
-        'alt'          => 'مهندسون يراجعون المخططات في موقع إنشائي',
         'modal_img'    => 'modal-tender-bonds.jpg',
         'modal_accent' => 'red',
         'title'        => 'ضمانات دخول<br /> المناقصات',
@@ -177,7 +168,6 @@ return [
       ],
       [
         'image'        => 'product-sm-advance-payment.jpg',
-        'alt'          => 'عمال يحمّلون المعدات تحت إشراف صاحب المؤسسة',
         'modal_img'    => 'modal-advance-payment.jpg',
         'modal_accent' => 'green',
         'modal_title'  => 'ضمانات<br /> الدفعات<br /> المقدمة',
@@ -201,10 +191,8 @@ return [
       [
         'id'           => 'auto-finance',
         'logo'         => 'retail/masar-logo.png',
-        'logo_alt'     => 'مسار — تمويل السيارات',
         'modifiers'    => 'products-stage--reverse products-stage--featured',
         'image'        => 'product-auto-finance.jpg',
-        'alt'          => 'بائع يسلّم مفاتيح السيارة إلى أحد العملاء في المعرض',
         'modal_img'    => 'modal-auto-finance.jpg',
         'modal_accent' => 'red',
         'modal_title'  => 'مسار<br /> لتمويل<br /> السيارات',
@@ -225,10 +213,8 @@ return [
       [
         'id'           => 'consumer-loans',
         'logo'         => 'retail/mazaya-logo.png',
-        'logo_alt'     => 'مزايا — التمويل الاستهلاكي',
         'modifiers'    => 'products-stage--green',
         'image'        => 'product-consumer-loans.jpg',
-        'alt'          => 'زوجان يتسوقان الأجهزة المنزلية في صالة عرض',
         'modal_img'    => 'modal-consumer-loans.jpg',
         'modal_accent' => 'green',
         'modal_title'  => 'مزايا<br /> للتمويل<br /> الاستهلاكي',
@@ -298,6 +284,5 @@ return [
   // Modal chrome. 'crumb_root' is read by main.js to build "Products | <Category> |".
   'modal' => [
     'crumb_root' => 'المنتجات',
-    'logo_alt'   => 'إنماء',
   ],
 ];

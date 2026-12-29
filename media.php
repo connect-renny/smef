@@ -62,7 +62,7 @@ include __DIR__ . "/includes/header.php";
             <p class="media-story__source"><?= $story['source'] ?></p>
             <div class="media-story__body">
               <?php foreach ($story['text'] as $paragraph): ?>
-              <p><?= $paragraph ?></p>
+              <p<?= enAttr($paragraph) ?>><?= $paragraph ?></p>
               <?php endforeach; ?>
             </div>
           </div>

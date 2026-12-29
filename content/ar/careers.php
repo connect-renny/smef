@@ -1,6 +1,7 @@
 <?php
-// Careers page copy — Arabic. Keys mirror content/en/careers.php exactly.
-// Client-supplied text (INMA-Website-Arabic.docx, December 2026).
+// Careers page copy — Arabic.
+// Only text from the client's INMA-Website-Arabic.docx goes in this file. Leave
+// anything the document does not cover out: content() shows the English instead.
 
 return [
   'page_title' => 'الوظائف — صندوق تنمية المؤسسات الصغيرة والمتوسطة',
@@ -29,5 +30,4 @@ return [
   'apply_button'  => 'أرسلوا سيرتكم الذاتية',
 
   'email'         => 'careers@smefoman.com',
-  'email_subject' => 'طلب توظيف',
 ];

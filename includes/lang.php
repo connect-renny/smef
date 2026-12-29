@@ -28,7 +28,27 @@ $BASE = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';
 // ─── Dictionary ──────────────────────────────────────────────────────────────
 // Shared chrome only (nav, header, footer, buttons). Page prose lives in
 // content/<lang>/<page>.php and is pulled in by content() below.
-$LANG_STRINGS = require __DIR__ . "/../lang/{$lang}.php";
+// Arabic holds only client-supplied text, so it is laid over the English and any
+// key it leaves out shows in English.
+$LANG_STRINGS = require __DIR__ . '/../lang/' . DEFAULT_LANG . '.php';
+if ($lang !== DEFAULT_LANG) {
+  $LANG_STRINGS = overlay($LANG_STRINGS, require __DIR__ . "/../lang/{$lang}.php");
+}
+
+/**
+ * Lay translated strings over the English ones, key by key. Lists of cards or
+ * people merge item by item, so their order must match the English file; lists
+ * of plain strings (paragraphs, bullets) are replaced whole.
+ */
+function overlay(array $base, array $over): array
+{
+  foreach ($over as $key => $value) {
+    $merge = is_array($value) && is_array($base[$key] ?? null)
+      && !(isset($value[0]) && is_string($value[0]));
+    $base[$key] = $merge ? overlay($base[$key], $value) : $value;
+  }
+  return $base;
+}
 
 /**
  * Look up a shared UI string by dot path, e.g. t('nav.about').
@@ -66,16 +86,29 @@ function tv(string $key, array $fallback = []): array
 }
 
 /**
- * Load a page's content array, falling back to English for any page that has
- * not been translated yet (so a missing file degrades instead of fatals).
+ * Load a page's content array. Text the active language does not have — a key
+ * or a whole file — comes from the English page.
  */
 function content(string $page): array
 {
-  $file = __DIR__ . "/../content/{$GLOBALS['lang']}/{$page}.php";
-  if (!is_file($file)) {
-    $file = __DIR__ . '/../content/' . DEFAULT_LANG . "/{$page}.php";
+  $dir  = __DIR__ . '/../content/';
+  $base = $dir . DEFAULT_LANG . "/{$page}.php";
+  $copy = is_file($base) ? require $base : [];
+
+  $file = $dir . "{$GLOBALS['lang']}/{$page}.php";
+  if ($GLOBALS['lang'] !== DEFAULT_LANG && is_file($file)) {
+    $copy = overlay($copy, require $file);
   }
-  return is_file($file) ? require $file : [];
+  return $copy;
+}
+
+/**
+ * Attributes for an element that may be showing English on an Arabic page, so
+ * its punctuation, alignment and font follow English. Empty otherwise.
+ */
+function enAttr(string $text): string
+{
+  return (isRtl() && !preg_match('/\p{Arabic}/u', $text)) ? ' lang="en" dir="ltr"' : '';
 }
 
 /** Absolute path to a static asset. */

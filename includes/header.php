@@ -46,7 +46,7 @@
                 <span class="contact-item__icon">
                   <img src="<?= asset('assets/images/time-icon.svg') ?>" alt="" />
                 </span>
-                <span class="contact-item__text"><?= t('contact.hours') ?></span>
+                <span class="contact-item__text"<?= enAttr(t('contact.hours')) ?>><?= t('contact.hours') ?></span>
               </span>
 
               <!-- Language switch — same page, other language -->
@@ -239,7 +239,7 @@
             <span class="contact-item__icon">
               <img src="<?= asset('assets/images/time-icon.svg') ?>" alt="" />
             </span>
-            <span class="contact-item__text"><?= t('contact.hours') ?></span>
+            <span class="contact-item__text"<?= enAttr(t('contact.hours')) ?>><?= t('contact.hours') ?></span>
           </span>
         </div>
         <ul class="header__social">

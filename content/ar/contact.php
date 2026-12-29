@@ -1,6 +1,8 @@
 <?php
 // Contact page copy — Arabic.
-// Keys mirror content/en/contact.php exactly. Office and branch details live
+// Only text from the client's INMA-Website-Arabic.docx goes in this file. Leave
+// anything the document does not cover out: content() shows the English instead.
+// Office and branch details live
 // in lang/ar.php ('address'), shared with the contact block on other pages.
 
 return [

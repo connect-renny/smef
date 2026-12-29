@@ -1,8 +1,7 @@
 <?php
 // About page copy — Arabic.
-// Keys mirror content/en/about.php exactly.
-// Client-supplied text (INMA-Website-Arabic.docx, December 2026).
-// Shareholder names are not in that document; they are our own rendering.
+// Only text from the client's INMA-Website-Arabic.docx goes in this file. Leave
+// anything the document does not cover out: content() shows the English instead.
 
 return [
   'page_title'   => 'نبذة عن إنماء — صندوق تنمية المؤسسات الصغيرة والمتوسطة',
@@ -35,12 +34,10 @@ return [
       الأرباح السنوية على مساهميه.',
   ],
 
-  'vision_alt'   => 'مسؤولو الصندوق في حفل افتتاح',
   'vision_title' => 'رؤيتنا',
   'vision_text'  => 'خلق برنامج يساهم في ازدهار ريادة الأعمال ودعم المؤسسات الصغيرة والمتوسطة
     وتوفير فرص عمل لرفد الاقتصاد الوطني.',
 
-  'mission_alt'   => 'جلسة تدريبية للصندوق مع رواد الأعمال',
   'mission_title' => 'رسالتنا',
   'mission_text'  => 'العمل مع الجهات الحكومية والمؤسسات الأكاديمية ومؤسسات القطاع الخاص لنشر ثقافة
     ريادة الأعمال وتطوير المؤسسات الصغيرة والمتوسطة، لتعود بالنفع للمستثمرين
@@ -77,15 +74,6 @@ return [
   ],
 
   'shareholders_title' => 'المساهمون',
-  'shareholders' => [
-    ['name' => 'جهاز الاستثمار العُماني',                     'logo' => 'oman-investment-authority.png'],
-    ['name' => 'بنك مسقط',                                   'logo' => 'bank-muscat.png'],
-    ['name' => 'مؤسسة عمر الزواوي ش.م.م','logo' => 'omar-zawawi-establishment.png'],
-    ['name' => 'مجموعة مسقط أوفرسيز',                        'logo' => 'muscat-overseas-group.png'],
-    ['name' => 'محسن حيدر درويش ش.م.م',                      'logo' => 'mohsin-haider-darwish.png'],
-    ['name' => 'الشركة العمانية لتنمية الاستثمارات الوطنية (تنمية)', 'logo' => 'tanmia.png'],
-    ['name' => 'حماية',                                      'logo' => 'himaya.png'],
-  ],
 
   'board_title' => 'مجلس الإدارة',
   'board' => [

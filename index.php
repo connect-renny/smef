@@ -150,7 +150,7 @@ include __DIR__ . "/includes/header.php";
               <h3 class="news__story-title"><?= $c['news_story_title'] ?></h3>
               <span class="news__story-rule" aria-hidden="true"></span>
               <?php foreach ($c['news_story_text'] as $paragraph): ?>
-              <p class="news__story-text"><?= $paragraph ?></p>
+              <p class="news__story-text"<?= enAttr($paragraph) ?>><?= $paragraph ?></p>
               <?php endforeach; ?>
             </div>
           </div>

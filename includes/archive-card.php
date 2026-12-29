@@ -15,7 +15,7 @@ $href = url('archive.php?story=' . $item['slug']);
                 <h3 class="archive-card__title">
                   <a href="<?= $href ?>"><?= archiveTitle($item['title']) ?></a>
                 </h3>
-                <p class="archive-card__text"><?= archiveExcerpt($item['text']) ?></p>
+                <p class="archive-card__text"<?= enAttr($item['text'][0] ?? '') ?>><?= archiveExcerpt($item['text']) ?></p>
                 <a class="archive-card__more" href="<?= $href ?>" aria-hidden="true" tabindex="-1">
                   <?= $c['read_story'] ?>
                   <i class="bi bi-arrow-right" aria-hidden="true"></i>

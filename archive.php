@@ -99,7 +99,7 @@ include __DIR__ . "/includes/header.php";
           </p>
           <?php else: ?>
           <h1 class="archive-hero__title" data-aos="fade-up"><?= $yearTitle ?></h1>
-          <p class="archive-hero__text" data-aos="fade-up" data-aos-delay="100"><?= $c['intro'] ?></p>
+          <p class="archive-hero__text" data-aos="fade-up" data-aos-delay="100"<?= enAttr($c['intro']) ?>><?= $c['intro'] ?></p>
           <?php endif; ?>
         </div>
       </section>
@@ -143,7 +143,7 @@ include __DIR__ . "/includes/header.php";
 
           <div class="archive-story__body">
             <?php foreach ($story['text'] as $paragraph): ?>
-            <p><?= $paragraph ?></p>
+            <p<?= enAttr($paragraph) ?>><?= $paragraph ?></p>
             <?php endforeach; ?>
           </div>
 
@@ -172,7 +172,7 @@ include __DIR__ . "/includes/header.php";
       <!-- ═══════════════════════════ YEAR LIST ════════════════════════════════ -->
       <section class="archive-list">
         <div class="media-container">
-          <p class="archive-list__count"><?= archiveCount($c, count($yearStories)) ?></p>
+          <p class="archive-list__count"<?= enAttr($c['count_many']) ?>><?= archiveCount($c, count($yearStories)) ?></p>
           <div class="archive-grid">
             <?php foreach ($yearStories as $item) include __DIR__ . '/includes/archive-card.php'; ?>
           </div>
@@ -185,8 +185,8 @@ include __DIR__ . "/includes/header.php";
         <div class="media-container">
           <div class="archive-empty" data-aos="fade-up">
             <span class="archive-empty__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
-            <h2 class="archive-empty__title"><?= sprintf($c['empty_title'], $year) ?></h2>
-            <p class="archive-empty__text"><?= $c['empty_text'] ?></p>
+            <h2 class="archive-empty__title"<?= enAttr($c['empty_title']) ?>><?= sprintf($c['empty_title'], $year) ?></h2>
+            <p class="archive-empty__text"<?= enAttr($c['empty_text']) ?>><?= $c['empty_text'] ?></p>
             <a class="archive-empty__btn" href="<?= url('archive.php?year=' . $latestYear) ?>">
               <?= sprintf($c['empty_button'], $latestYear) ?>
             </a>

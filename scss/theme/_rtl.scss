@@ -47,4 +47,11 @@
   .nav-main__caret .bi-chevron-down {
     transform: none;
   }
+
+  // ─── Footer ───────────────────────────────────────────────────────────────
+  // The application-form link is much longer in Arabic; on one line it pushes
+  // the footer past the edge of the page.
+  .site-footer__column:last-child a {
+    white-space: normal;
+  }
 }

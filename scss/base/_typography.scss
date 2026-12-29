@@ -87,9 +87,18 @@ body {
 
 // Latin runs inside Arabic copy — phone numbers, e-mail, "SMEF" — read as one
 // unbroken left-to-right token instead of being reordered by the bidi algorithm.
-[dir="rtl"] [dir="ltr"] {
+[dir="rtl"] [dir="ltr"]:not([lang="en"]) {
   display: inline-block;
   unicode-bidi: isolate;
+}
+
+// Whole passages the client has not supplied in Arabic stay in English (see
+// enAttr() in includes/lang.php): normal blocks, set in the Latin faces.
+[dir="rtl"] [lang="en"][dir="ltr"] {
+  --primary-font: "Metropolis", "Segoe UI", Arial, sans-serif;
+  --heading-font: "Emirates", "Metropolis", "Segoe UI", Arial, sans-serif;
+  --measure-scale: 1;
+  font-family: var(--primary-font);
 }
 
 h1,

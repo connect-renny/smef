@@ -20,7 +20,7 @@
                 <?= t('address.pobox') ?><br />
                 <?= t('address.country') ?><br />
                 <?= t('address.floor') ?><br />
-                <?= t('address.mall') ?>, <?= t('address.district') ?><br />
+                <?= t('address.mall') ?><?= isRtl() ? '،' : ',' ?> <?= t('address.district') ?><br />
                 <?= t('address.tel_label') ?>: <span dir="ltr"><?= t('contact.phone') ?></span><br />
                 <?= t('address.email_label') ?>: <span dir="ltr"><?= t('contact.email') ?></span>
               </address>

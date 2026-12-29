@@ -46,7 +46,7 @@
               <a href="mailto:info@smefoman.com"
                 ><i class="bi bi-envelope-fill"></i><span dir="ltr"><?= t('contact.email') ?></span></a
               >
-              <span><i class="bi bi-clock-fill"></i><?= t('contact.hours') ?></span>
+              <span><i class="bi bi-clock-fill"></i><span<?= enAttr(t('contact.hours')) ?>><?= t('contact.hours') ?></span></span>
             </div>
 
             <div class="site-footer__tools">
@@ -74,7 +74,7 @@
           </div>
         </div>
       </div>
-      <div class="site-footer__bottom">
+      <div class="site-footer__bottom"<?= enAttr(t('footer.copyright')) ?>>
         <?= t('footer.copyright') ?>
       </div>
     </footer>

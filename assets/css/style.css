@@ -136,9 +136,16 @@ body {
   font-weight: var(--fw-bold);
 }
 
-[dir=rtl] [dir=ltr] {
+[dir=rtl] [dir=ltr]:not([lang=en]) {
   display: inline-block;
   unicode-bidi: isolate;
+}
+
+[dir=rtl] [lang=en][dir=ltr] {
+  --primary-font: "Metropolis", "Segoe UI", Arial, sans-serif;
+  --heading-font: "Emirates", "Metropolis", "Segoe UI", Arial, sans-serif;
+  --measure-scale: 1;
+  font-family: var(--primary-font);
 }
 
 h1,
@@ -5347,6 +5354,9 @@ body.product-modal-open {
 }
 [dir=rtl] .nav-main__caret .bi-chevron-down {
   transform: none;
+}
+[dir=rtl] .site-footer__column:last-child a {
+  white-space: normal;
 }
 
 /*# sourceMappingURL=style.css.map */
