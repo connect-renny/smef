@@ -221,6 +221,13 @@
     transform: scale(1.03);
   }
 
+  // Beside the photo, the copy starts a little below its top edge
+  @media (min-width: 992px) {
+    &__body {
+      padding-top: clamp(24px, 2.6vw, 50px);
+    }
+  }
+
   // Red dot + bold uppercase heading (design)
   &__title {
     position: relative;
@@ -308,4 +315,17 @@
 // ─── National impact + closing statement ─────────────────────────────────────
 .si-impact {
   padding: clamp(40px, 2.4vw, 48px) 0 clamp(56px, 5vw, 88px);
+}
+
+// Desktop: line the copy up with the hero's green panel (same 15.1% inset) and
+// mirror that inset on the other side.
+@media (min-width: 1200px) {
+  .si-intro,
+  .si-impact {
+    padding-inline: 15.1%;
+
+    > .si-container {
+      width: 100%;
+    }
+  }
 }

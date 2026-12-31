@@ -2342,6 +2342,15 @@ html {
   margin-top: 1em;
 }
 
+@media (min-width: 1200px) {
+  .about-intro {
+    padding-inline: 12.1%;
+  }
+  .about-intro > .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+}
 @media (max-width: 767px) {
   .about-intro__text {
     font-size: var(--fs-md);
@@ -4043,6 +4052,11 @@ body.product-modal-open {
   filter: grayscale(0%);
   transform: scale(1.03);
 }
+@media (min-width: 992px) {
+  .si-program__body {
+    padding-top: clamp(24px, 2.6vw, 50px);
+  }
+}
 .si-program__title {
   position: relative;
   color: var(--color-text-muted);
@@ -4117,6 +4131,16 @@ body.product-modal-open {
   padding: clamp(40px, 2.4vw, 48px) 0 clamp(56px, 5vw, 88px);
 }
 
+@media (min-width: 1200px) {
+  .si-intro,
+  .si-impact {
+    padding-inline: 15.1%;
+  }
+  .si-intro > .si-container,
+  .si-impact > .si-container {
+    width: 100%;
+  }
+}
 .media-hero {
   padding: clamp(40px, 4vw, 64px) 0 clamp(56px, 7vw, 120px);
   background-color: var(--color-green);

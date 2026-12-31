@@ -142,7 +142,6 @@
     margin: 0 0 22px;
   }
 
-  // Spans the full container width.
   &__text {
     margin: 0;
     text-align: justify;
@@ -158,6 +157,19 @@
     // A blank line between paragraphs
     & + & {
       margin-top: 1em;
+    }
+  }
+}
+
+// Desktop: line the copy up with the hero's red panel (same 12.1% inset) and
+// mirror that inset on the other side.
+@media (min-width: 1200px) {
+  .about-intro {
+    padding-inline: 12.1%;
+
+    > .container {
+      max-width: none;
+      padding-inline: 0;
     }
   }
 }
