@@ -16,7 +16,7 @@ return [
     'INMA, SME Development Fund [SMEF] provides a comprehensive range of
             financing solutions to support entrepreneurs, businesses, and
             individuals at every stage of their journey.',
-    'For business expansion, growth, diversification to personal
+    'From business expansion, growth and diversification to personal
             financing needs, our flexible facilities are designed to help turn
             ambitions into lasting success.',
   ],
@@ -33,9 +33,9 @@ return [
         'modal_img'    => 'modal-lease-finance.jpg',
         'modal_accent' => 'red',
         'title'        => 'Lease<br />Finance',
-        'text'         => 'Acquire machinery, equipment, vehicles, Plant &amp; Machineries
-                or any other assets for your business need through our flexible
-                lease financing products.',
+        'text'         => 'Acquire plant, machinery, equipment, vehicles or other assets
+                for your business needs through our flexible lease financing
+                products.',
         'full'         => 'Buy your plant &amp; machinery, heavy equipment, vehicles or
                   other assets for your business with the help of our flexible
                   Lease Finance options. Flexible repayment terms allow you to
@@ -79,7 +79,7 @@ return [
         'modal_accent' => 'gray',
         'modal_title'  => 'Working<br />Capital<br />Facilities',
         'title'        => 'Working Capital<br />Facilities',
-        'text'         => 'Access short-term &amp; long term financing to support your
+        'text'         => 'Access short-term and long-term financing to support your
                 day-to-day business operations, manage cash flow, and meet your
                 operational expenses.',
         'full'         => 'Working Capital Facilities at INMA offer many tailor-made
@@ -126,7 +126,7 @@ return [
         'modal_title'  => 'Murabaha,<br />Islamic<br />Finance',
         'title'        => 'Murabaha, <br> Islamic Finance',
         'text'         => 'A Shari&rsquo;ah-compliant financing solution that enables your
-                businesses to acquire assets through a transparent financing
+                business to acquire assets through a transparent financing
                 arrangement.',
         'full'         => 'Murabaha is our non-conventional financing facility that is
                   Shari&rsquo;ah-compliant. This financing solution is designed for
@@ -164,8 +164,8 @@ return [
         'modal_img'    => 'modal-bank-guarantee.jpg',
         'modal_accent' => 'red',
         'title'        => 'Bank<br />Guarantee',
-        'text'         => 'providing financial guaranty to third parties that
-                      contractual or financial obligations will be fulfilled',
+        'text'         => 'Providing a financial guarantee to third parties that
+                      contractual or financial obligations will be fulfilled.',
         'full'         => 'Enhance your business credibility and strengthen your
                         contractual commitments with Bank Guarantee facilities
                         from our banks. Such a guarantee provides assurance to
@@ -183,7 +183,7 @@ return [
         'modal_accent' => 'green',
         'modal_title'  => 'Letter<br />of Credit<br />Facility',
         'title'        => 'Letter of<br />Credit Facility',
-        'text'         => 'facilitating domestic and international trade by providing
+        'text'         => 'Facilitating domestic and international trade by providing
                       secure payment arrangements between buyers and suppliers.',
         'full'         => 'Facilitate domestic and international trade with
                         confidence through the LC (Letter of Credit) Facility
@@ -204,8 +204,8 @@ return [
         'modal_img'    => 'modal-tender-bonds.jpg',
         'modal_accent' => 'red',
         'title'        => 'Tender<br />Bonds',
-        'text'         => 'supporting participation in public and private sector
-                      tenders by providing the required bid security',
+        'text'         => 'Supporting participation in public and private sector
+                      tenders by providing the required bid security.',
         'full'         => 'Tender Bonds help businesses participate confidently in
                         public and private sector tenders by providing the bid
                         security required by project owners. This facility
@@ -224,7 +224,7 @@ return [
         'modal_accent' => 'green',
         'modal_title'  => 'Advance<br />Payment<br />Guarantees',
         'title'        => 'Advance<br />Payment Guarantees',
-        'text'         => 'providing assurance to project owners that advance payments
+        'text'         => 'Providing assurance to project owners that advance payments
                       made to contractors are properly secured.',
         'full'         => 'Provide confidence to project owners while protecting
                         advance payments made under commercial contracts. The
@@ -258,9 +258,9 @@ return [
         'modal_title'  => 'Masar<br />Auto<br />Finance',
         'modal_logo'   => 'retail/masar-logo-color.png',
         'title'        => 'Auto<br />Finance',
-        'text'         => 'Financing your new &amp; used [pre-owned] vehicles, providing
+        'text'         => 'Financing your new and pre-owned vehicles, providing
                 flexible financing for personal, commercial fleets, and electric
-                vehicles [EVs] for companies and Individuals with easy
+                vehicles [EVs] for companies and individuals with easy
                 installment options.',
         'full'         => 'Whether purchasing a new or pre-owned vehicle, try our Auto
                   Finance facility. This facility offers affordable financing
@@ -287,9 +287,9 @@ return [
         'modal_title'  => 'Mazaya<br />Consumer<br />Loans',
         'modal_logo'   => 'retail/mazaya-logo-color.png',
         'title'        => 'Consumer<br />Loans',
-        'text'         => 'Providing endless options for lifestyle financing which
-                includes electronic items, furniture or any items to enhance your
-                lifestyle with easy installment options.',
+        'text'         => 'We offer lifestyle financing for electronic items, furniture
+                and other items that enhance your lifestyle, with easy
+                instalment options.',
         'full'         => 'Our Consumer Loan facility provides flexible financing options
                   for a wide range of personal and lifestyle needs. Whether
                   you&rsquo;re purchasing household appliances, electronic items,
@@ -310,7 +310,7 @@ return [
     [
       'title' => 'Eligibility Criteria',
       'lead'  => [
-        'Applicants seeking to avail INMA services and programs must meet
+        'Applicants seeking to access INMA services and programmes must meet
                 the basic eligibility requirements set by the Fund. These
                 requirements may vary depending on the type of support,
                 financing facility, or development program being applied for.',

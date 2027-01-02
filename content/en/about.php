@@ -17,7 +17,7 @@ return [
             continues to play an important role in supporting the development
             and growth of Oman&rsquo;s SME sector, in line with the objectives
             of Oman Vision 2040. Since inception, SMEF has financed more than
-            1000 distinct businesses with over 2,500 transactions, with a
+            1,000 distinct businesses with over 2,500 transactions, with
             cumulative financing exceeding OMR 250 million.',
     'In addition to financing SMEs, the fund has undertaken several
             initiatives to strengthen Oman&rsquo;s broader entrepreneurship and
@@ -77,8 +77,8 @@ return [
     ],
     [
       'name' => 'Transparency &amp; Trust',
-      'desc' => 'We treat customers and business partners with fairness,
-                transparency, and in their best interest.',
+      'desc' => 'We treat customers and business partners fairly and
+                transparently, and act in their best interests.',
     ],
     [
       'name' => 'Fairness &amp; Workplace Environment',
@@ -91,7 +91,7 @@ return [
     ],
   ],
 
-  'shareholders_title' => 'Share Holders',
+  'shareholders_title' => 'Shareholders',
   // Logos in assets/images/shareholders/, in the design's order.
   'shareholders' => [
     ['name' => 'Oman Investment Authority',             'logo' => 'oman-investment-authority.png'],

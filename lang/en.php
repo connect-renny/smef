@@ -36,7 +36,7 @@ return [
   'contact' => [
     'phone'  => '+968 22344000',
     'email'  => 'info@smefoman.com',
-    'hours'  => '8:00am - 4:30pm',
+    'hours'  => '8:00 am to 4:30 pm',
     // Online facility application (external), used by every Apply button
     'apply_url' => 'https://services.smef.online/online-application',
   ],
@@ -68,7 +68,7 @@ return [
         'name'    => 'Salalah Branch',
         'map'     => 'https://maps.google.com/?q=17.016903,54.095879',
         'person'  => 'Manoj Nallamsetty:',
-        'numbers' => '7934 5874<br />Land line: 2329 2419',
+        'numbers' => '7934 5874<br />Landline: 2329 2419',
       ],
     ],
   ],
@@ -98,7 +98,7 @@ return [
     'vision'       => 'Vision &amp; Mission',
     'board'        => 'Board of Directors',
     'management'   => 'Management',
-    'shareholders' => 'Share Holders',
+    'shareholders' => 'Shareholders',
     'initiatives'  => 'Special Initiatives',
     'news'         => 'News &amp; Articles',
     'careers'      => 'Careers',

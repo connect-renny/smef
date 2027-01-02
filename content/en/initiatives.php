@@ -11,7 +11,7 @@ return [
   // Text blocks under the logo, each followed by a short green rule.
   'blocks' => [
     [
-      'title' => 'Oman Academy for SME&rsquo;s',
+      'title' => 'Oman Academy for SMEs',
       'text'  => [
         'Oman Academy for SMEs is a national platform established in Muscat in
             2019 to strengthen entrepreneurship, develop capabilities, and support

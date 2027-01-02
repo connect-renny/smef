@@ -17,9 +17,9 @@ return [
             structured financing, development programs, and advisory support,
             INMA works closely with entrepreneurs to build sustainable and
             successful businesses.',
-    'During the last decade, INMA has supported more than 1000 of businesses,
-            for their expansion, growth and diversification and for long time
-            sustainability.',
+    'Over the past decade, INMA has supported more than 1,000 businesses
+            in their expansion, growth and diversification, helping them achieve
+            long-term sustainability.',
   ],
 
   // Two alternating feature rows; the second is the reversed layout.
@@ -30,7 +30,7 @@ return [
       'label' => '[ Featured Product ]',
       'title' => 'Financing Solutions<br class="d-none d-lg-inline" />
                     for Growing Businesses',
-      'text'  => 'INMA [SMEF] offers tailor made financing solutions designed to
+      'text'  => 'INMA [SMEF] offers tailor-made financing solutions designed to
                     support entrepreneurs at different stages of their business
                     journey, helping them expand, innovate, diversify and achieve
                     long-term sustainability.',
@@ -98,7 +98,7 @@ return [
                     financing, development programs, and advisory support.',
     ],
     [
-      'q' => 'Who can apply for INMA loans facilities?',
+      'q' => 'Who can apply for INMA loan facilities?',
       'a' => 'Omani entrepreneurs and registered small and medium
                     enterprises looking to start, expand, or strengthen their
                     businesses can apply for INMA support.',
